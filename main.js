@@ -4,6 +4,7 @@
    勤怠管理システムのデモは az-demo.js にあります。
    ========================================================= */
 const LINKS = {
+  eki: "https://eki-roulette.netlify.app/",
   sukibare: "https://sukibare.lovable.app/",
   molpa: "https://molkky-pocket-rally.lovable.app/",
   mbti: "https://mbtimatching.lovable.app/",
@@ -20,7 +21,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* スマホで見るためのアプリ。PCではQRを出し、スマホではそのまま開く */
-const APPS = { mbti: "MBTI相性診断", molpa: "モルパ！", oaiko: "おあいこ", sukibare: "スキバレ" };
+const APPS = { eki: "えきルーレット東京", mbti: "MBTI相性診断", molpa: "モルパ！", oaiko: "おあいこ", sukibare: "スキバレ" };
 const isPhone = matchMedia("(hover: none) and (pointer: coarse)").matches;
 
 /* ---------- Links ---------- */

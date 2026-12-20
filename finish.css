@@ -128,3 +128,20 @@
 .drawer{overflow-y:auto}
 .header:focus-within:has(:focus-visible){transform:none}
 #demo .azseg button{transition:box-shadow .2s}
+
+.git-source{display:inline-flex;align-items:center;gap:8px;color:#164cb2;font-weight:600;font-size:14px;min-height:44px;line-height:1.6}
+.git-source span{font:600 14px ui-monospace,monospace;letter-spacing:-.08em}
+.git-source:hover,.git-source:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.origin .git-source{margin-top:14px}
+.station .appc{--fg-2:#d5e5e9;background:radial-gradient(ellipse at 84% 76%,#2b5059,transparent 70%),#122229}
+.station .appc__name{word-break:keep-all;font-size:clamp(22px,2vw,29px)}
+.station .appc__play{background:#ffca42;color:#16262d}
+.station .appc__desc{font-size:16px}
+.footer__nav{flex-wrap:wrap}
+@media(min-width:641px){
+ .station{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:center}
+ .station .origin{max-width:32em;padding-inline:clamp(6px,2vw,40px)}
+ .station .origin h4:first-child{margin-top:0}
+}
+@media(min-width:641px) and (max-width:1119px){.station .appc__name{font-size:clamp(22px,3.3vw,32px)}}
+@media(max-width:640px){.shead__links{row-gap:6px}.git-source{font-size:13px}.station .appc__name{font-size:clamp(20px,6vw,26px)}}
