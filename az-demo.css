@@ -1,0 +1,167 @@
+/* Az稼働：本番（Google Apps Script）の画面のCSSを、デモ用に .azp の中だけに効くよう書きかえたもの */
+.azp{--bg:#f4f5f2;--card:#fff;--tx:#1e1e1c;--sub:#6b6a65;--mut:#a3a29c;--line:#e3e2dc;
+    --pri:#1f7a4d;--pri-bg:#e3f2e9;--g1:#bfe0b0;--g1t:#235c12;--g2:#e8f3df;--g2t:#3b6d11;
+    --info:#185fa5;--info-bg:#e6f1fb;--warn:#854f0b;--warn-bg:#faeeda;--dan:#a32d2d;--dan-bg:#fcebeb;
+    --oth:#b4510f;--oth-bg:#fbf1e6;--h1:#cdebd9;--h2:#6fbf92;--h3:#1f7a4d}
+.azp, .azp *{box-sizing:border-box}
+.azp{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%}
+.azp.other{background:var(--oth-bg)}
+.azp .wrap{max-width:520px;margin:0 auto;padding:14px 14px 90px}
+.azp .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.azp .nm{font-size:20px;font-weight:600}
+.azp .badge{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--pri-bg);color:var(--pri)}
+.azp .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#e9e8e3;padding:4px;border-radius:12px;margin-bottom:12px}
+.azp .tab{position:relative;border:0;background:transparent;padding:9px 2px;border-radius:9px;font-size:13px;color:var(--sub);font-family:inherit}
+.azp .tab.on{background:#fff;color:var(--tx);font-weight:600}
+.azp .dot{position:absolute;top:-4px;right:4px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#e5322d;color:#fff;font-size:12px;font-weight:700;line-height:20px;text-align:center}
+.azp .viewbar{position:sticky;top:0;z-index:20;background:var(--oth);color:#fff;padding:10px 14px;border-radius:12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}
+.azp .viewbar button{border:0;background:#fff;color:var(--oth);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600;font-family:inherit}
+.azp .backbar{position:absolute;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line);z-index:30}
+.azp .backbar button{display:block;width:100%;max-width:520px;margin:0 auto;padding:12px;border-radius:10px;border:0;background:var(--oth);color:#fff;font-size:15px;font-weight:600;font-family:inherit}
+.azp .alertbar{display:block;width:100%;text-align:left;border:0;background:#e5322d;color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px;font-weight:600;font-family:inherit}
+.azp .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.azp .ttl{font-weight:600;margin-bottom:8px}
+.azp .sub{color:var(--sub);font-size:13px}
+.azp .mut{color:var(--mut)}
+.azp .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.azp .big{font-size:42px;font-weight:600;line-height:1.1}
+.azp .g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.azp .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.azp .btn{display:inline-block;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:15px;color:var(--tx);font-family:inherit;text-align:center}
+.azp .btn.w{display:block;width:100%;margin-top:10px}
+.azp .btn.sm{padding:6px 10px;font-size:13px}
+.azp .btn.pri{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
+.azp .btn.dan{color:var(--dan)}
+.azp .btn.ghost{background:var(--pri-bg);border-color:var(--pri-bg);color:var(--pri)}
+.azp .btn.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.azp .btn:disabled{opacity:.45}
+.azp .txtbtn{border:0;background:none;color:var(--dan);font-size:13px;padding:6px 0;font-family:inherit}
+.azp .cnav button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 12px;font-size:15px;font-family:inherit}
+.azp .chk{display:block;width:100%;text-align:left;border:1.5px dashed var(--line);background:#fafaf7;border-radius:12px;padding:10px 12px;font-family:inherit;color:var(--tx)}
+.azp .chk .k{font-weight:600;font-size:14px}
+.azp .chk .v{font-size:13px;color:var(--sub)}
+.azp .chk.done{border-style:solid;border-color:var(--g1);background:var(--g2)}
+.azp .chk.done .v{color:var(--g2t)}
+.azp .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;white-space:nowrap}
+.azp .pill.ok{background:var(--pri-bg);color:var(--pri)}
+.azp .pill.warn{background:var(--warn-bg);color:var(--warn)}
+.azp .pill.dan{background:var(--dan-bg);color:var(--dan)}
+.azp .pill.info{background:var(--info-bg);color:var(--info)}
+.azp .note{padding:10px 12px;border-radius:10px;font-size:14px;margin-bottom:8px}
+.azp .note.info{background:var(--info-bg);color:var(--info)}
+.azp .note.dan{background:var(--dan-bg);color:var(--dan)}
+.azp .note.warn{background:var(--warn-bg);color:var(--warn)}
+.azp .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:13px}
+.azp .cal .h{color:var(--mut);font-size:12px}
+.azp .cal .d{padding:7px 0 5px;border-radius:8px;border:2px solid transparent;cursor:pointer;line-height:1.2;min-height:40px}
+.azp .cal .d small{display:block;font-size:9px;font-weight:700;margin-top:1px}
+.azp .cal .d.full{background:var(--g1);color:var(--g1t);font-weight:600}
+.azp .cal .d.half{background:var(--g2);color:var(--g2t);font-weight:600}
+.azp .cal .d.today{border-color:#1e1e1c;font-weight:700}
+.azp .cal .d.today:not(.full):not(.half){background:#ecebe6}
+.azp .cal .d.sel{outline:2px solid var(--info);outline-offset:1px}
+.azp .cal .d.out{visibility:hidden}
+.azp .rec{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.azp label.l{display:block;font-size:13px;color:var(--sub);margin:14px 0 5px}
+.azp input[type=text],.azp input[type=date],.azp input[type=tel],.azp select,.azp textarea{display:block;width:100%;min-width:0;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff;color:var(--tx);font-family:inherit;-webkit-appearance:none;appearance:none}
+.azp select{background-image:linear-gradient(45deg,transparent 50%,#999 50%),linear-gradient(135deg,#999 50%,transparent 50%);background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+.azp textarea{height:auto;padding:10px 12px}
+.azp input[type=date]{line-height:44px}
+.azp .tp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.azp .chips{display:flex;flex-wrap:wrap;gap:6px}
+.azp .chip input{display:none}
+.azp .chip span{display:inline-block;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px}
+.azp .chip input:checked+span{background:var(--pri);border-color:var(--pri);color:#fff}
+.azp .badge2{margin-top:10px;font-size:13px;padding:8px 12px;border-radius:10px;background:var(--pri-bg);color:var(--pri)}
+.azp .hint{font-size:12px;color:var(--sub);margin-top:6px}
+.azp .hidden{display:none!important}
+.azp .mt6{margin-top:6px}
+.azp .unk{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--sub)}
+.azp .unk input{width:20px;height:20px}
+.azp .sheet{position:absolute;inset:0;background:rgba(0,0,0,.4);z-index:50;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.azp .sheet-in{background:var(--bg);max-width:520px;margin:28px auto 0;min-height:calc(100% - 28px);border-radius:18px 18px 0 0;padding:16px 16px 60px}
+.azp .x{border:0;background:#e6e5df;border-radius:999px;width:32px;height:32px;font-size:18px;line-height:32px;padding:0;font-family:inherit}
+.azp .step{display:flex;gap:10px;align-items:center;margin:18px 0 8px;font-size:15px}
+.azp .sn{width:24px;height:24px;border-radius:999px;background:var(--pri);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.azp .prev{display:block;width:100%;border-radius:12px;margin-top:10px}
+.azp .decl{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}
+.azp .decl input{width:22px;height:22px;flex:none;margin:0}
+.azp .hm{display:grid;grid-template-columns:48px repeat(14,minmax(0,1fr));gap:2px;align-items:center;font-size:11px}
+.azp .hm .c{height:18px;border-radius:3px;background:#f0efea}
+.azp .hm .n{color:var(--sub);font-size:12px;white-space:nowrap;overflow:hidden}
+.azp .hm .dl{text-align:center;color:var(--mut)}
+.azp .legend{display:flex;gap:12px;align-items:center;font-size:12px;color:var(--sub);margin-top:8px;flex-wrap:wrap}
+.azp .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+.azp table.tb{width:100%;border-collapse:collapse;font-size:14px}
+.azp .tb td,.azp .tb th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.azp .tb th{color:var(--sub);font-weight:400;font-size:12px}
+.azp .tb td:first-child,.azp .tb th:first-child{text-align:left}
+.azp .lnk{border:0;background:none;color:var(--info);font-size:13px;padding:0;font-family:inherit;line-height:1.3}
+.azp .ok-t{color:var(--pri);font-weight:700}
+.azp .daylist button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:10px 2px;font-size:14px;font-family:inherit;color:var(--tx)}
+.azp pre{white-space:pre-wrap;font-family:inherit;margin:6px 0;font-size:14px}
+.azp #az-toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%) translateY(140px);background:#1e1e1c;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;transition:.25s;z-index:60;max-width:90%;text-align:center}
+.azp #az-toast.on{transform:translateX(-50%) translateY(0)}
+.azp #az-busy{position:absolute;top:0;left:0;height:3px;width:0;background:var(--pri);z-index:70;transition:width 1.5s ease}
+.azp #az-busy.on{width:80%}
+.azp .own{font-size:12px;color:var(--sub);margin:-4px 0 10px;display:flex;gap:6px;align-items:flex-start}
+.azp .own b{color:var(--tx);font-weight:600}
+.azp .steps{margin:10px 0 4px}
+.azp .st{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:8px 0;font-family:inherit;color:var(--tx);text-align:left;border-top:1px solid var(--line)}
+.azp .st:first-child{border-top:0}
+.azp .st .c{width:28px;height:28px;border-radius:999px;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#ecebe6;color:var(--sub)}
+.azp .st.done .c{background:var(--pri);color:#fff}
+.azp .st.now .c{background:#fff;border:2px solid var(--pri);color:var(--pri)}
+.azp .st .t{flex:1;font-size:15px}
+.azp .st.now .t{font-weight:700}
+.azp .st .r{font-size:13px;color:var(--sub)}
+.azp .st.done .r{color:var(--pri)}
+.azp .bigbtn{display:block;width:100%;margin-top:10px;padding:15px;border:0;border-radius:12px;background:var(--pri);color:#fff;font-size:17px;font-weight:700;font-family:inherit}
+.azp .alldone{margin-top:10px;padding:14px;border-radius:12px;background:var(--pri-bg);color:var(--pri);font-weight:600;text-align:center}
+.azp .linkbtn{display:block;margin:10px auto 0;border:0;background:none;color:var(--sub);font-size:13px;text-decoration:underline;font-family:inherit}
+.azp .together{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid var(--line);font-size:14px}
+.azp .together input{width:20px;height:20px;flex:none;margin:0}
+.azp .done-ic{width:64px;height:64px;border-radius:999px;background:var(--pri);color:#fff;font-size:34px;line-height:64px;text-align:center;margin:24px auto 12px}
+.azp .done-t{text-align:center;font-size:19px;font-weight:700}
+.azp .done-s{text-align:center;color:var(--sub);font-size:14px;margin:8px 0 6px;line-height:1.7}
+.azp .cmp{border-top:1px solid var(--line);padding:10px 0}
+.azp .cmp .k{font-size:12px;color:var(--sub)}
+.azp .cmp .b{color:var(--mut);text-decoration:line-through;font-size:14px}
+.azp .cmp .a{font-weight:700;font-size:16px}
+.azp .sumbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 0}
+.azp .btn.danfill{background:var(--dan);border-color:var(--dan);color:#fff;font-weight:600}
+.azp .locked{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:#f0efea;font-size:14px}
+/* ===== デモ用の追加（本番にはない部分：スマホの枠、画面内ダイアログ） ===== */
+.azp-device{--w:375px;--hgt:780px;position:relative;width:calc(var(--w) + 24px);height:calc(var(--hgt) + 24px);padding:12px;border-radius:56px;background:#1d1d1f;box-shadow:0 0 0 1px #3a3a3c inset,0 40px 80px -30px rgba(23,25,29,.45);flex:none}
+.azp-device::after{content:"";position:absolute;top:22px;left:50%;width:104px;height:30px;transform:translateX(-50%);background:#000;border-radius:99px;z-index:40;pointer-events:none}
+.azp-screen{position:relative;width:var(--w);height:var(--hgt);border-radius:44px;overflow:hidden;background:#f4f5f2;isolation:isolate}
+.azp-sb{position:absolute;inset:0 0 auto;height:50px;z-index:35;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 8px 36px;font:600 14px/1 -apple-system,"Hiragino Sans",sans-serif;color:#1e1e1c;background:rgba(244,245,242,.92);font-variant-numeric:tabular-nums}
+.azp-sb .r{display:flex;gap:5px;align-items:center}
+.azp-sb .r i{display:block;width:22px;height:11px;border:1.5px solid currentColor;border-radius:3px;position:relative}
+.azp-sb .r i::after{content:"";position:absolute;inset:1px;right:5px;background:currentColor;border-radius:1px}
+.azp-sb .r b{display:block;width:17px;height:11px;background:linear-gradient(90deg,currentColor 0 3px,transparent 3px 4.6px,currentColor 4.6px 7.6px,transparent 7.6px 9.2px,currentColor 9.2px 12.2px,transparent 12.2px 13.8px,currentColor 13.8px);clip-path:polygon(0 100%,100% 0,100% 100%)}
+.azp-scroll{position:absolute;inset:50px 0 24px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.azp-scroll::-webkit-scrollbar{display:none}
+.azp .wrap{padding-bottom:60px}
+.azp .sheet{z-index:50}
+.azp .sheet-in{margin-top:56px;min-height:calc(100% - 56px)}
+.azp #az-toast{bottom:36px;transform:translateX(-50%) translateY(160px);white-space:normal;width:max-content;max-width:86%}
+.azp #az-toast.on{transform:translateX(-50%) translateY(0)}
+.azp .backbar{padding-bottom:22px}
+.azp-dlg{position:absolute;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.32)}
+.azp-dlg-in{width:270px;border-radius:14px;background:rgba(242,242,247,.98);text-align:center;overflow:hidden;font-family:-apple-system,"Hiragino Sans",sans-serif}
+.azp-dlg-in p{padding:18px 16px 14px;font-size:13.5px;line-height:1.5;color:#1e1e1c;margin:0}
+.azp .azp-dlg-in input[type=text]{box-sizing:border-box;width:calc(100% - 36px);height:44px;margin:3px auto 16px;font-size:16px}.azp .azp-dlg-in input[type=text]:focus{outline:2px solid var(--pri);outline-offset:3px}
+.azp-dlg-b{display:flex;border-top:1px solid #d1d1d6}
+.azp-dlg-b button{flex:1;padding:11px 0;border:0;background:none;color:#0a84ff;font-size:16px;font-family:inherit}
+.azp-dlg-b button+button{border-left:1px solid #d1d1d6}
+.azp-dlg-b button.d{font-weight:600}
+.azp button:not(:disabled),.azp .cal .d,.azp label.chip{cursor:pointer}
+.azp-home{position:absolute;left:50%;bottom:8px;width:120px;height:5px;margin-left:-60px;border-radius:99px;background:#1e1e1c;z-index:90;pointer-events:none;opacity:.85}
+/* ポートフォリオ側のスタイルが入りこまないように */
+.azp{letter-spacing:0;text-align:left}
+.azp .btn{min-height:0;gap:normal;letter-spacing:0;transition:none;justify-content:center}
+.azp p{margin:0 0 8px}
+.azp h2,.azp h3,.azp p{word-break:normal}
+.azp .cnav{flex:none;white-space:nowrap}
+.azp .row>.sub{min-width:0}

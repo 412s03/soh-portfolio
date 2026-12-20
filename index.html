@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>新島 壮｜SOH NIIJIMA — Portfolio</title>
+  <meta name="description" content="現場の手間を減らす仕組みを作る、新島 壮のポートフォリオ。ロケバス会社の勤怠管理デモ、Webサイト、Webアプリと制作の背景を紹介します。">
+  <link rel="canonical" href="https://soh-niijima-portfolio.netlify.app/">
+  <meta property="og:title" content="新島 壮｜SOH NIIJIMA — Portfolio">
+  <meta property="og:description" content="現場の手間を減らす仕組みを作る、新島 壮のポートフォリオ。ロケバス会社の勤怠管理デモ、Webサイト、Webアプリと制作の背景を紹介します。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://soh-niijima-portfolio.netlify.app/">
+  <meta property="og:image" content="https://soh-niijima-portfolio.netlify.app/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="新島 壮のポートフォリオ。勤怠管理の設計図と完成画面を重ねたスマートフォン">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://soh-niijima-portfolio.netlify.app/assets/og.jpg">
+  <meta name="theme-color" content="#FAFAF8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317191D'/%3E%3Crect x='22' y='22' width='20' height='20' fill='none' stroke='white' stroke-width='3'/%3E%3Cpath d='M42 32h14' stroke='%232865D9' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="az-demo.css">
+  <noscript><style>.mask>span,.in,.reveal{opacity:1;transform:none}.flow,.burger{display:none}</style></noscript>
+  <link rel="stylesheet" href="study.css">
+  <link rel="stylesheet" href="finish.css">
+</head>
+<body>
+  <!-- ソースまで見てくれてありがとうございます。HTML / CSS / JavaScript だけで書いています。 -->
+  <a class="skip" href="#case">本文へスキップ</a>
+
+  <header class="header">
+    <div class="wrap header__inner">
+      <a href="#top" class="logo" aria-label="SOH NIIJIMA トップへ">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 10h7" stroke="#2865D9" stroke-width="1.6"/></svg>
+        SOH NIIJIMA
+      </a>
+      <nav class="nav" aria-label="メイン">
+        <a href="#case">勤怠管理</a>
+        <a href="#sites">Webサイト</a>
+        <a href="#apps">Webアプリ</a>
+        <a href="#about">自己紹介</a><a href="#skills">できること</a>
+      </nav>
+      <button class="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer" hidden>
+    <nav class="wrap" aria-label="モバイル">
+      <a href="#case">勤怠管理</a>
+      <a href="#sites">Webサイト制作</a>
+      <a href="#apps">Webアプリ制作</a>
+      <a href="#about">自己紹介</a><a href="#skills">できること</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <!-- ===================== HERO ===================== -->
+    <section class="intro" aria-label="イントロダクション">
+      <div class="wrap layout">
+        <div class="intro-copy"><div class="byline"><span>新島 壮</span>WEB DESIGN &amp; DEVELOPMENT</div>
+        <h1>SOH <br>NIIJIMA</h1>
+        <div class="statement">
+          <h2>アイデアを、使える形に<span>。</span></h2>
+          <p>Webサイトのデザインから、<br>日々の手間を減らす業務アプリの開発まで。</p>
+          <div class="hero__cta"><a class="btn" href="#case">制作実績を見る <i class="arr arr--down" aria-hidden="true"></i></a>
+          <a class="story" href="#demo">勤怠デモを試す ↓</a></div>
+        </div>
+        </div><div class="study">
+          <div class="board">
+            <div class="scene" aria-hidden="true">
+              <div class="layer draft"><div class="study-phone"></div></div>
+              <div class="layer built"><div class="study-phone"></div></div>
+            </div>
+            <div class="seam" aria-hidden="true"><span>↔</span></div>
+            <input type="range" min="0" max="100" value="49" aria-label="設計図と完成画面を比較">
+          </div>
+          <div class="legend"><button data-split="100">設計図</button><span>左右にスライド</span><button data-split="0">完成画面</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FEATURED CASE ===================== -->
+    <section class="section" id="case" aria-labelledby="case-title">
+      <div class="wrap">
+        <header class="shead reveal">
+          <p class="eyebrow">01　/　Field Notes</p>
+          <h2 id="case-title" class="h2">ロケバス会社の<br class="sp">勤怠管理システム</h2>
+          <p class="lead">以前は、運転手がLINEで稼働を報告していました。そこで、社員の報告から社長の確認・集計までを一つの専用Webシステムにまとめました。</p>
+          <div class="shead__links">
+            <a href="case.html" class="btn">課題と設計の工夫を読む　→</a>
+          </div>
+        </header>
+
+        <!-- 本番のシステムと同じ画面・操作を、ダミーデータで再現したデモ（az-demo.js） -->
+        <div class="azstage reveal" id="demo" data-azdemo tabindex="-1">
+          <div class="demo-head">
+            <p class="demo-kicker">INTERACTIVE DEMO</p>
+            <h3>勤怠管理を試す</h3>
+            <p class="demo-note">架空のデータで体験できます。<br>実際の撮影・送信・保存は行いません。</p>
+            <p class="azstage__label">操作する人を選んでください</p>
+            <div class="azseg" role="group" aria-label="画面の切りかえ">
+              <button type="button" data-azrole="山田" aria-pressed="true">社員の画面</button>
+              <button type="button" data-azrole="森" aria-pressed="false">社長の画面</button>
+            </div>
+          </div>
+          <div class="azstage__phone">
+            <div class="azp-device">
+              <div class="azp-screen azp">
+                <div class="azp-sb" aria-hidden="true"><span class="azp-time"></span><span class="r"><b></b><i></i></span></div>
+                <div class="azp-scroll"><div class="wrap"><div id="az-top"></div><div id="az-view"></div></div></div>
+                <div id="az-back" class="backbar hidden"><button data-a="backToMe">自分のページに戻る</button></div>
+                <div id="az-sheet" class="sheet hidden"><div class="sheet-in" id="az-sheetIn"></div></div>
+                <div id="az-toast" role="status" aria-live="polite"></div>
+                <div id="az-busy"></div>
+                <div role="dialog" aria-labelledby="az-question" id="az-dlg" class="azp-dlg hidden"></div>
+                <span class="azp-home" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+          <div class="azstage__side">
+            <ol class="azsteps" data-azsteps></ol>
+            <p class="azstage__note">社員と社長の専用画面を再現。<br>実装には<span style="white-space:nowrap">Google Apps Script</span>を使用。</p>
+          </div>
+        </div>
+
+        <ol class="points">
+          <li class="reveal"><span class="points__label">時刻の二重入力を省く</span><p>出発と帰着の記録から、開始・終了時刻を15分単位で自動入力。</p></li>
+          <li class="reveal"><span class="points__label">表記の揺れを防ぐ</span><p>昨日の番組と車両をワンタッチで再利用。別の現場も一覧から選べます。</p></li>
+          <li class="reveal"><span class="points__label">締め作業をまとめる</span><p>稼働内容から１日か半日かを判定。社長は全員の合計と個人別の明細を確認できます。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== WEB SITES ===================== -->
+    <section class="section" id="sites" aria-labelledby="sites-title">
+      <div class="wrap">
+        <header class="shead reveal">
+          <p class="eyebrow">02　/　Web Sites</p>
+          <h2 id="sites-title" class="h2">Webサイト制作</h2>
+          <p class="lead">公開後も担当者が写真や文章を更新しやすいよう、３サイトともStudioで制作しました。構成は自分で設計し、テンプレートから見出しや配置のアイデアを部分的に取り入れています。</p>
+        </header>
+
+        <div class="sites">
+          <a class="work site site--wide reveal" href="https://locabus-az.studio.site/" data-link="az_site" target="_blank" rel="noopener">
+            <div class="shot"><img src="assets/shots/site-az.webp" alt="ロケバス会社のコーポレートサイトのトップ画面" loading="lazy" width="2200" height="1375"></div>
+            <div class="work__info">
+              <p class="work__cat">コーポレートサイト　/　Studio</p>
+              <h3 class="work__title">ロケバス会社のコーポレートサイト</h3>
+              <p class="work__desc">会社情報・車両紹介・採用情報を、迷わずたどれる構成にまとめました。</p>
+              <span class="work__go">サイトを見る <i class="arr arr--out" aria-hidden="true"></i></span>
+            </div>
+          </a>
+
+          <a class="work site reveal" href="https://lepre-nail.studio.site/" data-link="lepre" target="_blank" rel="noopener">
+            <div class="shot"><img src="assets/shots/site-lepre.webp" alt="ネイルサロン レプレのサイトのトップ画面" loading="lazy" width="1600" height="1000"></div>
+            <div class="work__info">
+              <p class="work__cat">店舗サイト　/　Studio</p>
+              <h3 class="work__title">ネイルサロン「レプレ」</h3>
+              <p class="work__desc">余白と細い書体で、大人のサロンらしい上質さを表現しました。</p>
+              <span class="work__go">サイトを見る <i class="arr arr--out" aria-hidden="true"></i></span>
+            </div>
+          </a>
+
+          <a class="work site reveal" href="https://rentguard.studio.site/" data-link="rentguard" target="_blank" rel="noopener">
+            <div class="shot"><img src="assets/shots/site-rent.webp" alt="Rent-Guardのサイトのトップ画面" loading="lazy" width="1600" height="1000"></div>
+            <div class="work__info">
+              <p class="work__cat">サービスサイト　/　Studio</p>
+              <h3 class="work__title">Rent-Guard</h3>
+              <p class="work__desc">退去費用の交渉代行サービス。料金とLINE相談への入口を、最初の画面に置きました。</p>
+              <span class="work__go">サイトを見る <i class="arr arr--out" aria-hidden="true"></i></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WEB APPS ===================== -->
+    <section class="section section--white" id="apps" aria-labelledby="apps-title">
+      <div class="wrap">
+        <header class="shead reveal">
+          <p class="eyebrow">03　/　Web Apps</p>
+          <h2 id="apps-title" class="h2">Webアプリ制作</h2>
+          <p class="lead">「今、ここで使いたい」と思ったときに、URLを開くだけで始められるよう、４つともWebアプリにしました。</p>
+        </header>
+
+        <p class="apps__note reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>PCでは作品にカーソルを合わせると動画を再生し、クリックするとQRコードを表示します。</p>
+        <div class="apps">
+          <article class="project"><a class="appc appc--dark reveal" href="https://mbtimatching.lovable.app/" data-link="mbti" target="_blank" rel="noopener" style="--tone:#0E0E26">
+            <div class="appc__text">
+              <p class="appc__cat"><img class="app-icon" alt="" width="38" height="38" src="assets/mbti-icon.png">グループ診断</p>
+              <h3 class="appc__name">MBTI相性診断</h3>
+              <p class="appc__desc">全員の相性を、相関図とランキングで。</p>
+              <span class="appc__play work__go">アプリを開く <i class="arr arr--out" aria-hidden="true"></i></span>
+            </div>
+            <div class="appc__device"><div class="appc__screen"><video muted loop playsinline preload="none" data-poster="assets/media/mbti.jpg" data-src="assets/media/mbti.mp4" aria-label="MBTI相性診断の画面"></video></div></div>
+          </a><div class="origin"><h4>きっかけ</h4><p>飲み会で一組ずつ相性を調べるたび、同じ人に何度もタイプを聞き直していました。</p><h4>工夫したこと</h4><p>全員分を一度入れると、ペアの順位とグループ全体の相性を表示。結果が会話のきっかけになるよう、発表に演出を加えました。</p></div></article>
+          <article class="project"><a class="appc appc--light reveal" href="https://molkky-pocket-rally.lovable.app/" data-link="molpa" target="_blank" rel="noopener" style="--tone:#DCEBC6">
+            <div class="appc__text">
+              <p class="appc__cat"><img class="app-icon" alt="" width="38" height="38" src="assets/molpa-icon.png">モルックの得点管理</p>
+              <h3 class="appc__name">モルパ！</h3>
+              <p class="appc__desc">２チームの得点を、砂に書かずに。</p>
+              <span class="appc__play work__go">アプリを開く <i class="arr arr--out" aria-hidden="true"></i></span>
+            </div>
+            <div class="appc__device"><div class="appc__screen"><video muted loop playsinline preload="none" data-poster="assets/media/molpa.jpg" data-src="assets/media/molpa.mp4" aria-label="モルパ！の画面"></video></div></div>
+          </a><div class="origin"><h4>きっかけ</h4><p>木の棒を倒して点を競うモルック。電卓で２チームを追うのが面倒で、砂に指で点数を書いていました。</p><h4>工夫したこと</h4><p>両チームの得点を自動計算し、いつものメンバーは登録して再利用。初めての人にも競技を好きになってほしくて、遊び方を変えられるパーティーモードも作りました。</p></div></article>
+          <article class="project"><a class="appc appc--light reveal" href="https://oaiko.netlify.app/" data-link="oaiko" target="_blank" rel="noopener" style="--tone:#EFE9DD">
+            <div class="appc__text">
+              <p class="appc__cat"><img class="app-icon" alt="" width="38" height="38" src="assets/oaiko-icon.png">ふたりの立て替え精算</p>
+              <h3 class="appc__name">おあいこ</h3>
+              <p class="appc__desc">どちらが多く払ったか、ひと目で。</p>
+              <span class="appc__play work__go">アプリを開く <i class="arr arr--out" aria-hidden="true"></i></span>
+            </div>
+            <div class="appc__device"><div class="appc__screen"><video muted loop playsinline preload="none" data-poster="assets/media/oaiko.jpg" data-src="assets/media/oaiko.mp4" aria-label="おあいこの画面"></video></div></div>
+          </a><div class="origin"><h4>きっかけ</h4><p>ふたりで交互に食事をおごるうちに、「今はどっちが多く払ってる？」と分からなくなりました。</p><h4>工夫したこと</h4><p>差額はシーソーの傾きで表現。手描きのキャラクターを使い、ホーム画面に追加すれば専用アイコンからすぐ開けます。旅行向けの複数人版も検討中です。</p></div></article>
+          <article class="project"><a class="appc appc--dark reveal" href="https://sukibare.lovable.app/" data-link="sukibare" target="_blank" rel="noopener" style="--tone:#17122B">
+            <div class="appc__text">
+              <p class="appc__cat"><img class="app-icon" alt="" width="38" height="38" src="assets/sukibare-icon.png">相互投票ゲーム</p>
+              <h3 class="appc__name">スキバレ</h3>
+              <p class="appc__desc">お互いに選んだときだけ伝わる投票。</p>
+              <span class="appc__play work__go">アプリを開く <i class="arr arr--out" aria-hidden="true"></i></span>
+            </div>
+            <div class="appc__device"><div class="appc__screen"><video muted loop playsinline preload="none" data-poster="assets/media/sukibare.jpg" data-src="assets/media/sukibare.mp4" aria-label="スキバレの画面"></video></div></div>
+          </a><div class="origin"><h4>きっかけ</h4><p>相手の気持ちが分からず、ふたりとも一歩を踏み出せない。そんなすれ違いを減らしたいと思いました。</p><h4>工夫したこと</h4><p>一方だけの投票は相手に知らせず、発表後も気まずさが残らないよう配慮。参加者同士の距離感に合わせ、結果の発表方法を選べるようにしました。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="wrap bio">
+        <header class="shead">
+          <p class="eyebrow">04　/　About me</p>
+          <h2 class="h2" id="about-title">新島 壮<span>SOH NIIJIMA</span></h2>
+          <p class="bio-goal">開発職を志望しています</p>
+        </header>
+        <div class="bio-copy">
+          <h3>毎日の手間を、ひとつ減らす。</h3>
+          <p>ロケバスの運転手として、一日の仕事を終えた後の報告を少しでも楽にしたいと思いました。勤怠管理システムでは、出発と帰着のチェック時刻を報告欄に自動で入れ、同じ時刻を二度入力する手間を省きました。</p>
+          <p>身近な人の「ここが面倒」を、自分の技術で「これなら楽だ」に変えたい。使う人にそう喜んでもらえることが、私が開発の仕事を目指す理由です。</p>
+          <div class="bio-process">
+            <h3>AIと一緒に作るとき</h3>
+            <p>何を自動化し、どこで人が確認するかは自分で決めます。実装はAIと進め、勤怠管理では旧システムと並行して動かし、全員の稼働日数が一致することを確かめてから切り替えました。</p>
+            <a href="case.html#pt-h">移行と運用で工夫したことを読む →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SKILLS ===================== -->
+    <section class="section section--white" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <header class="shead reveal">
+          <p class="eyebrow">05　/　Skills</p>
+          <h2 id="skills-title" class="h2">できること</h2>
+          <p class="lead">現場の作業を整理し、画面の設計から実装、運用しやすい仕組みづくりまで取り組んでいます。</p>
+        </header>
+
+        <ul class="skills">
+          <li><h3>業務フローの設計</h3><p>報告から承認・集計までの手順を整理し、重複入力を削減</p></li>
+          <li><h3>Studio</h3><p>更新する人を想定した企業・店舗サイトの制作</p></li>
+          <li><h3>レスポンシブ設計</h3><p>PCの分割表示からスマホまで、画面幅に合わせたレイアウト調整</p></li>
+          <li class="reveal"><h3>Google Apps Script</h3><p>業務の自動化や、集計の仕組みづくり</p></li>
+          <li class="reveal"><h3>HTML / CSS / JavaScript</h3><p>WebサイトやWebアプリのコーディング</p></li>
+          <li class="reveal"><h3>Figma</h3><p>UIやWebサイトのデザイン</p></li>
+          <li class="reveal"><h3>Illustrator</h3><p>ロゴやバナーなどのグラフィック制作</p></li>
+          <li class="reveal"><h3>Claude / ChatGPT</h3><p>要件を整理して試作し、実際の操作で不具合を検証</p></li>
+          <li class="reveal"><h3>Logic Pro</h3><p>音楽制作や音声の編集</p></li>
+        </ul>
+        <p class="learning"><b>学習中</b> AWS と Java の基礎を学んでいます。</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <a href="#top" class="logo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 10h7" stroke="#2865D9" stroke-width="1.6"/></svg>
+        SOH NIIJIMA
+      </a>
+      <nav class="footer__nav" aria-label="フッター">
+        <a href="#case">勤怠管理</a><a href="#sites">Webサイト</a><a href="#apps">Webアプリ</a><a href="#about">自己紹介</a><a href="#skills">できること</a>
+        <a href="https://github.com/412s03" data-link="github" target="_blank" rel="noopener">GitHub <i class="arr arr--out" aria-hidden="true"></i></a>
+      </nav>
+      <small>© <span data-year></span> SOH NIIJIMA</small>
+    </div>
+  </footer>
+
+  <div class="qr" id="qr" hidden role="dialog" aria-modal="true" aria-labelledby="qr-title">
+    <div class="qr__bg" data-qr-close></div>
+    <div class="qr__panel">
+      <button type="button" class="qr__x" data-qr-close aria-label="閉じる"><span></span><span></span></button>
+      <p class="eyebrow">Open on your phone</p>
+      <h3 id="qr-title" class="qr__title"></h3>
+      <div class="qr__code" aria-hidden="true"></div>
+      <p class="qr__note">スマホからすぐに試せます。<br>カメラで読み取ると、そのまま開けます。</p>
+      <div class="qr__row">
+        <button type="button" class="qr__copy">URLをコピー</button>
+        <a class="qr__pc" href="#" target="_blank" rel="noopener">このPCで開く <i class="arr arr--out" aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="qr.js"></script>
+  <script src="main.js"></script>
+  <script src="az-demo.js"></script>
+  <script src="study.js"></script>
+</body>
+</html>
