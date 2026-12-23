@@ -359,3 +359,7 @@ a:hover .arr--down { transform: rotate(90deg) translateX(3px); }
 }
 .hero__lead{text-wrap:balance}
 #demo:target{opacity:1;transform:none}
+
+/* アプリの案内文：PCとスマホで操作が違うので出し分ける（main.js の isPhone と同じ条件） */
+.note-sp { display: none; }
+@media (hover: none) and (pointer: coarse) { .note-pc { display: none; } .note-sp { display: inline; } }

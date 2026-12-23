@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ロケバス会社の勤怠管理システム｜新島 壮</title>
-  <meta name="description" content="LINEで行っていた稼働報告を専用Webシステムに移行。運転手の入力と社長の集計をどうつないだか、設計から移行時の検証まで紹介します。">
+  <meta name="description" content="LINEで行っていた稼働報告を、最初の版を経て専用Webシステムに。運転手の入力と社長の集計をどうつないだか、設計から移行時の検証まで紹介します。">
   <link rel="canonical" href="https://soh-niijima-portfolio.netlify.app/case.html">
   <meta property="og:title" content="ロケバス会社の勤怠管理システム｜新島 壮">
-  <meta property="og:description" content="LINEで行っていた稼働報告を専用Webシステムに移行。運転手の入力と社長の集計をどうつないだか、設計から移行時の検証まで紹介します。">
+  <meta property="og:description" content="LINEで行っていた稼働報告を、最初の版を経て専用Webシステムに。運転手の入力と社長の集計をどうつないだか、設計から移行時の検証まで紹介します。">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://soh-niijima-portfolio.netlify.app/case.html">
@@ -148,6 +148,13 @@ section+section{border-top:1px solid var(--line)}
  .num span{font-size:12px}
 }
 </style>
+<style>
+.versions{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.versions li{border-top:2px solid #c9d3e3;padding-top:12px;font-size:15px;line-height:1.7}
+.versions li:last-child{border-color:#1553c7}
+.versions b{display:block;font-size:14px;color:#1553c7}
+@media(max-width:640px){.versions{grid-template-columns:1fr;gap:16px}}
+</style>
 </head>
 <body>
 
@@ -166,7 +173,7 @@ section+section{border-top:1px solid var(--line)}
       <div class="num"><strong>5人</strong><span>社員が毎日使用</span></div>
       <div class="num"><strong>4→1</strong><span>行き来していた<br>アプリ・連絡先の数</span></div>
       <div class="num"><strong>3種類</strong><span>社員・管理者・社長の<br>アクセス権限</span></div>
-      <div class="num"><strong>約1週間</strong><span>企画から<br>本番稼働まで</span></div>
+      <div class="num"><strong>約1週間</strong><span>今の版の企画から<br>本番稼働まで</span></div>
     </div>
   </section>
 
@@ -176,19 +183,24 @@ section+section{border-top:1px solid var(--line)}
   </section>
 
   <section class="rv" aria-labelledby="ba-h">
-    <div class="sh"><h2 id="ba-h">4つの場所が、1つに。</h2><p>以前はLINEで報告。今は専用Webシステムで、報告から確認・集計まで完結します。</p></div>
+    <div class="sh"><h2 id="ba-h">4つの場所が、1つに。</h2><p>一度作って終わりにせず、使って見えた不便をもとに作り直しました。</p></div>
+    <ol class="versions">
+      <li><b>はじめ</b><span>LINEのグループで報告</span></li>
+      <li><b>最初の版</b><span>LINEのメニューから報告フォームを開き、スプレッドシートのカレンダーで確認</span></li>
+      <li><b>今の版</b><span>報告・写真・確認・修正を、一人ずつの専用ページに統合</span></li>
+    </ol>
     <div class="ba">
       <div class="tile before">
-        <h3>BEFORE</h3>
+        <h3>最初の版で残った不便</h3>
         <ul>
           <li><span>写真</span>アルコールチェックはLINEグループへ</li>
-          <li><span>報告</span>LINEで稼働を報告</li>
+          <li><span>報告</span>LINEからフォームを開いて報告</li>
           <li><span>確認</span>スプレッドシートを開いて探す</li>
           <li><span>修正</span>社長に個別に連絡 → 手で直す</li>
         </ul>
       </div>
       <div class="tile after">
-        <h3>AFTER</h3>
+        <h3>今の版</h3>
         <p class="big">一人ずつの専用ページ</p>
         <ol>
           <li>出発チェック（免許証と検知器を撮影）</li>
@@ -228,7 +240,7 @@ section+section{border-top:1px solid var(--line)}
   <section class="rv" aria-labelledby="pt-h">
     <div class="sh"><h2 id="pt-h">工夫したところ</h2></div>
     <div class="points">
-      <div class="tile"><span class="n">01</span><h3>止めずに移行した</h3><p>旧システムを動かしたまま、新しい側へ自動で連動させました。切り替え前に、全員の稼働日数が旧システムと一致することを照合しています。</p></div>
+      <div class="tile"><span class="n">01</span><h3>止めずに移行した</h3><p>最初の版を動かしたまま、今の版へ自動で連動させました。切り替え前に、全員の稼働日数が両方で一致することを照合しています。</p></div>
       <div class="tile"><span class="n">02</span><h3>セキュリティと記録</h3><p>専用URLと権限（社員・管理者・社長）で見られる範囲を分け、変更はすべて履歴に残します。毎日の自動バックアップ、免許証写真の保存期間の自動管理も入れました。</p></div>
       <div class="tile"><span class="n">03</span><h3>記録と拘束時間の確認</h3><p>運転前後のアルコールチェックを写真と時刻つきで記録し、記録簿としてPDFで出せます。バス運転者の拘束時間の基準も意識して、長時間の勤務が見えるようにしました。</p></div>
       <div class="tile"><span class="n">04</span><h3>引き継ぎ後の運用</h3><p>持ち主を会社のアカウントに移し、選択肢や日当などは画面から変えられるようにしました。ITが苦手な人でも、シートを触らずに運用できます。</p></div>
