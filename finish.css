@@ -145,3 +145,62 @@
 }
 @media(min-width:641px) and (max-width:1119px){.station .appc__name{font-size:clamp(22px,3.3vw,32px)}}
 @media(max-width:640px){.shead__links{row-gap:6px}.git-source{font-size:13px}.station .appc__name{font-size:clamp(20px,6vw,26px)}}
+
+/* ---------- 事例ページへの入口（いちばん見てほしいページ） ---------- */
+.section .shead:has(+.cs){margin-bottom:clamp(28px,3vw,44px)}
+.cs{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,38vw,480px);background:#0B0C0F;color:#fff;border-radius:var(--radius);margin-bottom:clamp(20px,2.4vw,32px)}
+.cs__t{align-self:center;padding:clamp(40px,5vw,68px) 0 clamp(40px,5vw,68px) clamp(28px,4.4vw,64px)}
+.cs__k{font-size:14px;font-weight:700;color:#C9CDD6}
+.cs__h{margin-top:14px;font-size:clamp(27px,3.15vw,43px);font-weight:700;line-height:1.4;letter-spacing:-.01em;font-feature-settings:"palt" 1}
+.cs__h span{display:block}
+.cs__h .cs__g{width:fit-content;background:linear-gradient(90deg,#FFB54A,#FF6B88 48%,#A9A7FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cs__p{margin-top:18px;max-width:29em;font-size:16px;line-height:1.9;color:#D5D8DF;line-break:strict;text-wrap:pretty}
+.cs__go{display:inline-flex;align-items:center;gap:22px;min-height:64px;margin-top:30px;padding:0 9px 0 30px;border-radius:999px;background:#fff;color:#0B0C0F;font-size:18px;font-weight:700;letter-spacing:.02em}
+.cs__go::after{content:"";position:absolute;inset:0}
+.cs__go span,.csnext__a{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:#1456fa;color:#fff}
+.cs__go .arr,.csnext .arr{width:16px}
+.cs__go:focus-visible{outline-color:#8FB2FF}
+.cs__v{position:relative;overflow:hidden;pointer-events:none;min-height:clamp(400px,37vw,470px)}
+.cs__v figure{position:absolute;margin:0;top:44px;left:0;width:clamp(150px,16.6vw,212px);transition:transform .9s var(--ease)}
+.cs__v figure+figure{top:84px;left:auto;right:clamp(20px,2.4vw,36px)}
+.cs__v figcaption{margin-bottom:10px;font-size:13px;font-weight:700;text-align:center;color:#AEB3BE;transition:opacity .5s .35s}
+.cs__v figure+figure figcaption{color:#fff}
+.cs__v img{display:block;width:100%;height:auto}
+.cs__v figure:first-child img{opacity:.72}
+.cs.is-wait figure:first-child{transform:translateX(38%)}
+.cs.is-wait figure+figure{transform:translate(-32%,70%)}
+.cs.is-wait figcaption{opacity:0}
+.cs__q{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #2B2E36}
+.cs__q li+li{border-left:1px solid #2B2E36}
+.cs__q a{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;height:100%;min-height:72px;padding:16px clamp(16px,2vw,28px);font-size:clamp(14px,1.2vw,15.5px);font-weight:700;line-height:1.6;color:#E9EBF0;word-break:auto-phrase;transition:background .25s}
+.cs__q li:first-child a{padding-left:clamp(28px,4.4vw,64px)}
+.cs__q a:hover{background:#1B1E26;color:#fff}
+.cs__q a:focus-visible{outline-offset:-4px;outline-color:#8FB2FF}
+.csnext{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:clamp(40px,4.4vw,60px);padding:clamp(22px,2.4vw,32px) clamp(22px,3vw,40px);border-radius:var(--radius);background:#0B0C0F;color:#fff}
+.csnext small{display:block;font-size:15px;line-height:1.7;color:#C9CDD6;word-break:auto-phrase}
+.csnext b{display:block;margin-top:4px;font-size:clamp(21px,2.1vw,28px);line-height:1.5}
+.csnext__a{width:56px;height:56px}
+.azstage__side .git-source{margin-top:10px}
+@media(hover:hover){
+ .cs__go,.csnext,.cs__go span,.csnext__a{transition:background .25s,color .25s,transform .35s var(--ease)}
+ .cs__go:hover{background:#1456fa;color:#fff}
+ .cs__go:hover span,.csnext:hover .csnext__a{background:#fff;color:#1456fa}
+ .csnext:hover{background:#1456fa}
+ .cs:not(.is-wait):has(.cs__go:hover) figure:first-child{transform:translateX(-10px) rotate(-2deg)}
+ .cs:not(.is-wait):has(.cs__go:hover) figure+figure{transform:translateY(-14px)}
+}
+@media(max-width:860px){
+ .cs{grid-template-columns:minmax(0,1fr)}
+ .cs__t{padding:32px 24px 0}
+ .cs__h{font-size:clamp(23px,6.7vw,38px)}
+ .cs__p{margin-top:14px;font-size:15px}
+ .cs__go{justify-content:space-between;width:100%;max-width:420px;margin-top:22px;padding-left:26px;font-size:17px}
+ .cs__v{width:100%;max-width:440px;min-height:0;height:300px;margin:28px auto 0}
+ .cs__v figure{top:0;left:24px;width:min(42%,180px)}
+ .cs__v figure+figure{top:26px;right:24px}
+ .cs__v figcaption{font-size:12px}
+ .cs__v{height:clamp(255px,77vw,300px)}
+ .cs__q{grid-template-columns:minmax(0,1fr)}
+ .cs__q li+li{border-left:0;border-top:1px solid #2B2E36}
+ .cs__q a,.cs__q li:first-child a{min-height:58px;padding:12px 24px}
+}

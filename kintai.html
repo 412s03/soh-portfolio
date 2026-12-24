@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ロケバス会社の勤怠管理システム｜新島 壮</title>
+<meta name="description" content="運転手として感じた不便を社長に提案し、毎日の報告から月末の集計までがつながるWebアプリを作りました。新島 壮の開発事例です。">
+<link rel="canonical" href="https://soh-niijima-portfolio.netlify.app/kintai.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="毎日の報告を、そのまま月末の集計に。｜新島 壮">
+<meta property="og:description" content="運転手が社長に提案し、使いながら作り直した勤怠管理システムの開発事例。">
+<meta property="og:url" content="https://soh-niijima-portfolio.netlify.app/kintai.html">
+<meta property="og:image" content="https://soh-niijima-portfolio.netlify.app/assets/og.jpg">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317191D'/%3E%3Crect x='14' y='18' width='26' height='26' fill='none' stroke='white' stroke-width='4'/%3E%3Cpath d='M40 31h16' stroke='%236D9BF5' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="az-demo.css">
+<link rel="stylesheet" href="kintai.css">
+<script>if (new Date().getHours() < 6) document.documentElement.classList.add("is-night");</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="top">
+  <div class="wd top__in">
+    <a class="logo" href="https://soh-niijima-portfolio.netlify.app/" aria-label="SOH NIIJIMA トップへ"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 10h7" stroke="#2865D9" stroke-width="1.6"/></svg>SOH NIIJIMA</a>
+    <nav class="top__nav" aria-label="ページ内">
+      <a href="#why">開発の経緯</a><a href="#tech">役割分担</a><a href="#design">設計の判断</a><a class="top__demo" href="#demo">デモを触る</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 冒頭 ============ -->
+<section class="hero">
+  <div class="wd">
+    <p class="late26"><b></b><span>遅くまで、おつかれさまです</span></p>
+    <p class="hero__name"><span>開発事例</span>ロケバス会社の勤怠管理</p>
+    <h1><span class="nb">毎日の報告を、</span><br><span class="nb grad">そのまま月末の集計に。</span></h1>
+    <p class="hero__lead">私が運転手として働く社員5人のロケバス会社では、給料が働いた日数で決まります。その日数を、私も社長も毎月手で数え直していました。そこで社長に改善を提案し、報告から集計までがつながるWebアプリを作りました。</p>
+    <p class="hero__role"><b>担当</b>機能の整理・設計・検証・導入を一人で担当。<span class="nb">実装は生成AI（Claude）と進めました。</span></p>
+    <div class="hero__go"><a class="cta" href="#demo">デモを触る</a><a class="more" href="#result">順番に読む ↓</a></div>
+    <p class="hero__tap"><b class="tap__k">さわれます</b><span>この印と青い枠のところは、実際に押せます。</span></p>
+    <div class="hero__view" id="hero-view">
+      <figure><div class="shot" role="img" aria-label="稼働を報告する画面。前日の番組と車両を呼び出している"><div class="azp-device" inert><div class="azp-screen azp"><div class="azp-sb"><span>19:45</span><span class="r"><b></b><i></i></span></div><div class="azp-scroll"><div class="wrap"><div><div class="hd"><div><div class="sub">勤怠管理</div><div class="nm">山田 さん</div></div><span class="badge">社員</span></div><div class="own"><span>🔒</span><span><b>山田さん専用のページ</b>です。見られるのはあなたの稼働だけです。URLは人に教えないでください。</span></div></div><div><div class="card"><div class="ttl" style="margin:0;font-size:17px">11/12（木）</div><div class="steps"><button class="st done"><span class="c">✓</span><span class="t">出発チェック</span><span class="r">07:10　写真 ›</span></button><button class="st done"><span class="c">✓</span><span class="t">帰着チェック</span><span class="r">19:45　写真 ›</span></button><button class="st now"><span class="c">3</span><span class="t">稼働を報告</span><span class="r">稼働を報告</span></button></div><button class="bigbtn">③ 稼働を報告する</button></div><div class="card"><div class="row"><div class="sub">今月の稼働（10月16日〜11月15日）</div><div class="cnav"><button>‹</button> <button disabled="">›</button></div></div><div class="big">16<span style="font-size:18px"> 日</span></div><div class="sub">1日 × 14　／　0.5日 × 4</div></div><div class="card"><div class="cal"><div class="h">日</div><div class="h">月</div><div class="h">火</div><div class="h">水</div><div class="h">木</div><div class="h">金</div><div class="h">土</div><div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d full">16</div><div class="d">17</div><div class="d full">18</div><div class="d">19</div><div class="d full">20</div><div class="d">21</div><div class="d full">22</div><div class="d full">23</div><div class="d">24</div><div class="d full">25</div><div class="d half">26</div><div class="d">27</div><div class="d full">28</div><div class="d half">29</div><div class="d full">30</div><div class="d full">31</div><div class="d half">1</div><div class="d">2</div><div class="d full">3</div><div class="d full">4</div><div class="d full">5</div><div class="d full">6</div><div class="d">7</div><div class="d">8</div><div class="d half">9</div><div class="d">10</div><div class="d full">11</div><div class="d today">12<small>今日</small></div><div class="d">13</div><div class="d">14</div><div class="d">15</div></div><div class="legend"><span><i style="background:var(--g1)"></i>1日</span><span><i style="background:var(--g2);border:1px solid var(--g1)"></i>0.5日</span><span><i style="background:#fff;border:2px solid #1e1e1c"></i>今日</span></div></div><div class="card"><div class="ttl">申請・変更の状況</div><div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>11/6 の修正</span><span class="pill ok">承認</span></div></div></div></div></div><div class="sheet"><div class="sheet-in"><div><div class="row" style="margin-bottom:6px"><div class="ttl" style="margin:0;font-size:18px">稼働を報告</div><button class="x">×</button></div><button class="btn w ghost">昨日（11/11）の番組・車両を使う</button><label class="l">稼働日</label><input type="date" value="2026-11-12"><div class="g2"><div><label class="l">開始</label><div class="tp"><select><option selected="">7 時</option></select><select><option selected="">15 分</option></select></div></div><div><label class="l">終了（深夜は24時〜）</label><div class="tp"><select><option selected="">19 時</option></select><select><option selected="">45 分</option></select></div></div></div><div class="note info"><b>チェック時刻を自動入力</b><br>出発 07:10 → 開始 07:15（15分単位）<br>帰着 19:45 → 終了 19:45</div><label class="l">番組名</label><select><option selected="">CM撮影（飲料）</option></select><label class="l">車両</label><select><option selected="">マイクロバス (2468)</option></select><label class="l">稼働内容（複数選べます）</label><div class="chips"><label class="chip"><input type="checkbox" value="ロケ" checked=""><span>ロケ</span></label><label class="chip"><input type="checkbox" value="ロケハン"><span>ロケハン</span></label><label class="chip"><input type="checkbox" value="移動日"><span>移動日</span></label><label class="chip"><input type="checkbox" value="搬入出"><span>搬入出</span></label><label class="chip"><input type="checkbox" value="積み替え"><span>積み替え</span></label><label class="chip"><input type="checkbox" value="積み込み"><span>積み込み</span></label><label class="chip"><input type="checkbox" value="ばらし"><span>ばらし</span></label><label class="chip"><input type="checkbox" value="送迎のみ"><span>送迎のみ</span></label><label class="chip"><input type="checkbox" value="その他"><span>その他</span></label></div><input type="text" class="mt6" placeholder="「その他」の内容（例：空港送迎）" value=""><div class="badge2">この報告は「1日」として数えます</div><label class="l">備考（任意）</label><textarea rows="2"></textarea><button class="btn pri w" style="margin-top:20px">報告を送信する</button></div></div></div><span class="azp-home"></span></div></div></div></figure>
+      <figure><div class="shot" role="img" aria-label="社員の専用ページ。今日の出発チェックと、今月の稼働16日が表示されている"><div class="azp-device" inert><div class="azp-screen azp"><div class="azp-sb"><span>07:10</span><span class="r"><b></b><i></i></span></div><div class="azp-scroll"><div class="wrap"><div><div class="hd"><div><div class="sub">勤怠管理</div><div class="nm">山田 さん</div></div><span class="badge">社員</span></div><div class="own"><span>🔒</span><span><b>山田さん専用のページ</b>です。見られるのはあなたの稼働だけです。URLは人に教えないでください。</span></div></div><div><div class="card"><div class="ttl" style="margin:0;font-size:17px">11/12（木）</div><div class="steps"><button class="st now"><span class="c">1</span><span class="t">出発チェック</span><span class="r">出発前に</span></button><button class="st"><span class="c">2</span><span class="t">帰着チェック</span><span class="r">帰着後に</span></button><button class="st"><span class="c">3</span><span class="t">稼働を報告</span><span class="r">稼働を報告</span></button></div><button class="bigbtn">① 出発チェックをする</button><button class="linkbtn">稼働だけ報告（別の日など）</button></div><div class="card"><div class="row"><div class="sub">今月の稼働（10月16日〜11月15日）</div><div class="cnav"><button>‹</button> <button disabled="">›</button></div></div><div class="big">16<span style="font-size:18px"> 日</span></div><div class="sub">1日 × 14　／　0.5日 × 4</div></div><div class="card"><div class="cal"><div class="h">日</div><div class="h">月</div><div class="h">火</div><div class="h">水</div><div class="h">木</div><div class="h">金</div><div class="h">土</div><div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d full">16</div><div class="d">17</div><div class="d full">18</div><div class="d">19</div><div class="d full">20</div><div class="d">21</div><div class="d full">22</div><div class="d full">23</div><div class="d">24</div><div class="d full">25</div><div class="d half">26</div><div class="d">27</div><div class="d full">28</div><div class="d half">29</div><div class="d full">30</div><div class="d full">31</div><div class="d half">1</div><div class="d">2</div><div class="d full">3</div><div class="d full">4</div><div class="d full">5</div><div class="d full">6</div><div class="d">7</div><div class="d">8</div><div class="d half">9</div><div class="d">10</div><div class="d full">11</div><div class="d today">12<small>今日</small></div><div class="d">13</div><div class="d">14</div><div class="d">15</div></div><div class="legend"><span><i style="background:var(--g1)"></i>1日</span><span><i style="background:var(--g2);border:1px solid var(--g1)"></i>0.5日</span><span><i style="background:#fff;border:2px solid #1e1e1c"></i>今日</span></div></div><div class="card"><div class="ttl">申請・変更の状況</div><div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>11/6 の修正</span><span class="pill ok">承認</span></div></div></div></div></div><span class="azp-home"></span></div></div></div></figure>
+      <figure><div class="shot manager" role="img" aria-label="社長の画面。全員の稼働日数が表に集計されている"><div class="azp-device" inert><div class="azp-screen azp"><div class="azp-sb"><span>19:45</span><span class="r"><b></b><i></i></span></div><div class="azp-scroll"><div class="wrap"><div class="card"><div class="ttl">直近2週間の拘束時間</div><div class="hm"><div></div><div class="dl">30</div><div class="dl">31</div><div class="dl">1</div><div class="dl">2</div><div class="dl">3</div><div class="dl">4</div><div class="dl">5</div><div class="dl">6</div><div class="dl">7</div><div class="dl">8</div><div class="dl">9</div><div class="dl">10</div><div class="dl">11</div><div class="dl">12</div><div class="n">森</div><div class="c" style="background:var(--h2)"></div><div class="c" style=""></div><div class="c" style=""></div><div class="c" style=""></div><div class="c" style=""></div><div class="c" style=""></div><div class="c" style="background:var(--h2)"></div><div class="c" style="background:var(--h1)"></div><div class="c" style="background:var(--h1)"></div><div class="c" style="background:var(--h1)"></div><div class="c" style=""></div><div class="c" style="background:var(--h1)"></div><div class="c" style=""></div><div class="c" style=""></div><div class="n">中島</div><div class="c" style="background:var(--h1)"></div><div class="c" style="background:var(--h2)"></div><div class="c" style="background:var(--h2)"></div><div class="c" style=""></div><div class="c" style="background:var(--h1)"></div><div class="c" style="background:var(--h3)"></div><div class="c" style=""></div><div class="c" style="background:var(--h3)"></div><div class="c" style=""></div><div class="c" style="background:var(--h1)"></div><div class="c" style="background:var(--h2)"></div><div class="c" style="background:var(--h2)"></div><div class="c" style=""></div><div class="c" style="background:var(--h2)"></div><div class="n">山田</div><div class="c" style="background:var(--h1)"></div><div class="c" style="background:var(--h3)"></div><div class="c" style="background:var(--h1)"></div><div class="c" style=""></div><div class="c" style="background:var(--h3)"></div><div class="c" style="background:var(--h3)"></div><div class="c" style="background:var(--h2)"></div><div class="c" style="background:var(--h2)"></div><div class="c" style=""></div><div class="c" style=""></div><div class="c" style="background:var(--h1)"></div><div class="c" style=""></div><div class="c" style="background:var(--h2)"></div><div class="c" style="background:var(--h2)"></div><div class="n">田中</div><div class="c" style="background:var(--h2)"></div><div class="c" style="background:var(--h2)"></div><div class="c" style="background:var(--h2)"></div><div class="c" style=""></div><div class="c" style="background:var(--h1)"></div><div class="c" style="background:var(--h3)"></div><div class="c" style="background:var(--h3)"></div><div class="c" style="background:var(--h2)"></div><div class="c" style="background:var(--h2)"></div><div class="c" style="background:var(--h2)"></div><div class="c" style="background:var(--h2)"></div><div class="c" style="background:var(--h1)"></div><div class="c" style="background:var(--h2)"></div><div class="c" style=""></div><div class="n">小川</div><div class="c" style="background:var(--h3)"></div><div class="c" style="background:var(--h2)"></div><div class="c" style="background:var(--h1)"></div><div class="c" style="background:var(--h3)"></div><div class="c" style=""></div><div class="c" style="background:var(--h3)"></div><div class="c" style=""></div><div class="c" style=""></div><div class="c" style="background:var(--h2)"></div><div class="c" style="background:var(--h2)"></div><div class="c" style="background:var(--h2)"></div><div class="c" style="background:var(--h2)"></div><div class="c" style=""></div><div class="c" style=""></div></div><div class="legend"><span><i style="background:var(--h1)"></i>10時間未満</span><span><i style="background:var(--h2)"></i>10〜13時間</span><span><i style="background:var(--h3)"></i>13時間以上</span></div></div><div class="card"><div class="row"><div class="ttl" style="margin:0">稼働日数　10月16日〜11月15日</div><div class="cnav"><button>‹</button> <button disabled="">›</button></div></div><table class="tb"><tbody><tr><th>社員</th><th>1日</th><th>0.5日</th><th>特別加算</th><th>合計</th></tr><tr><td><button class="lnk" style="font-size:14px">森</button></td><td>10</td><td>3</td><td>+0.5</td><td><b>12日</b></td></tr><tr><td><button class="lnk" style="font-size:14px">中島</button></td><td>15</td><td>3</td><td>－</td><td><b>16.5日</b></td></tr><tr><td><button class="lnk" style="font-size:14px">山田</button></td><td>15</td><td>4</td><td>－</td><td><b>17日</b></td></tr><tr><td><button class="lnk" style="font-size:14px">田中</button></td><td>18</td><td>3</td><td>－</td><td><b>19.5日</b></td></tr><tr><td><button class="lnk" style="font-size:14px">小川</button></td><td>16</td><td>1</td><td>－</td><td><b>16.5日</b></td></tr></tbody></table><div class="hint">名前を押すと、その人のページを開いて直接修正できます</div><button class="btn pri w">締めファイル（PDF）を作る</button></div><div class="card"><div class="ttl">特別加算をつける</div><div class="sub" style="margin-bottom:8px">深夜ロケのねぎらいなどで、日数を上乗せするときに使います。本人と管理者にだけ見えます。</div><select><option selected="">社員を選んでください</option></select></div></div></div><span class="azp-home"></span></div></div></div></figure>
+    </div>
+  </div>
+</section>
+
+<section class="result" id="result" aria-labelledby="result-h">
+  <div class="wd">
+    <h2 id="result-h">月末の集計は、<span class="nb">画面を開けば</span><span class="nb">できています。</span></h2>
+    <div class="result__row">
+      <div><p class="result__k">作る前</p><p class="result__n">約<b>3</b>時間</p><p>社長が、グループLINEの報告を社員ごとに手で集計</p></div>
+      <div class="is-now"><p class="result__k">作った後</p><p class="result__n">約<b>10</b>秒</p><p>社長が、管理画面を開いて集計結果を見るまで</p></div>
+    </div>
+    <p class="fine">どちらも私の体感による目安です。10秒に、給与の最終確認や支払いは含みません。</p>
+  </div>
+</section>
+
+<!-- ============ 前提：給料のしくみと、以前の数え方 ============ -->
+<section class="sec pay" id="pay" aria-labelledby="pay-h">
+  <div class="wd pay__in">
+    <div class="pay__t">
+      <h2 id="pay-h"><span class="nb">この会社の給料は、</span><span class="nb">働いた日数で決まります。</span></h2>
+      <p>ロケに出た日は1日分。機材を車に載せる「積み込み」だけの日は、0.5日分です。</p>
+      <p><b>だから、日数の数え間違いは、そのまま給料の間違いになります。</b></p>
+      <figure class="week" role="img" aria-label="1週間の例。月曜と火曜と金曜はロケで1日分ずつ、水曜は積み込みだけで0.5日分、木曜は休み。合計3.5日分で給料を計算する"><div aria-hidden="true"><ol><li class="f"><span>月</span><i></i><b>1</b><small>ロケ</small></li><li class="f"><span>火</span><i></i><b>1</b><small>ロケ</small></li><li class="h"><span>水</span><i></i><b>0.5</b><small>積み込み</small></li><li class="o"><span>木</span><i></i><b>0</b><small>休み</small></li><li class="f"><span>金</span><i></i><b>1</b><small>ロケ</small></li></ol><p><span>この週の合計</span><b>3.5</b>日分</p><small>毎月、この合計をもとに給料を計算します</small></div></figure>
+    </div>
+    <div class="try__view" id="try">
+      <p class="try__cap">以前は、この投稿をさかのぼって数えていました。</p>
+      <div class="swap is-tap" role="group" aria-label="表示の切り替え"><p class="tap"><b>さわれます</b>「今の画面」を押す</p><button type="button" data-swap="old" aria-pressed="true">以前のグループLINE</button><button type="button" class="nudge" data-swap="new" aria-pressed="false">今の画面</button></div>
+      <div class="chat" id="chat" tabindex="0" role="region" aria-label="グループLINEの再現（架空の報告）"><div data-answer="16"><p class="chat__d">10/16（金）</p>
+<div class="chat__m is-own"><div><p>ロケ 4:30から14:15まで。映画「青い坂道」です</p></div></div>
+<div class="chat__m"><span class="chat__a">山</span><div><small>山田</small><p>おつかれさまです。<br>10/16 6:30〜20:00 ロケ<br>CM撮影（飲料）</p></div></div>
+<p class="chat__d">10/17（土）</p>
+<div class="chat__m"><span class="chat__a">中</span><div><small>中島</small><p>おつかれさまです。<br>10/17 5:30〜18:00 ロケ<br>バラエティ「週末さんぽ」</p></div></div>
+<div class="chat__m"><span class="chat__a">中</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m"><span class="chat__a">森</span><div><small>森</small><p>了解です。おつかれさまでした</p></div></div>
+<div class="chat__m"><span class="chat__a">小</span><div><small>小川</small><p>おつかれさまです。<br>10/17 7:00〜20:00 ロケ<br>ドラマ「夜明けの駅」</p></div></div>
+<div class="chat__m"><span class="chat__a">小</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<p class="chat__d">10/18（日）</p>
+<div class="chat__m is-own"><div><p>積み込み 5:30から10:15まで。映画「青い坂道」です</p></div></div>
+<div class="chat__m is-own"><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m"><span class="chat__a">山</span><div><small>山田</small><p>おつかれさまです。<br>10/18 4:00〜17:00 ロケ<br>CM撮影（飲料）</p></div></div>
+<p class="chat__d">10/19（月）</p>
+<div class="chat__m"><span class="chat__a">中</span><div><small>中島</small><p>おつかれさまです。<br>10/19 4:30〜9:15 積み込み<br>バラエティ「週末さんぽ」</p></div></div>
+<div class="chat__m"><span class="chat__a">中</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m is-own"><div><p>映画「青い坂道」<br>4:30〜14:00<br>ロケ</p></div></div>
+<div class="chat__m"><span class="chat__a">小</span><div><small>小川</small><p>ロケ 6:30から19:00まで。ドラマ「夜明けの駅」です</p></div></div>
+<div class="chat__m"><span class="chat__a">森</span><div><small>森</small><p>了解です。おつかれさまでした</p></div></div>
+<p class="chat__d">10/20（火）</p>
+<div class="chat__m"><span class="chat__a">小</span><div><small>小川</small><p>おつかれさまです。<br>10/20 5:00〜17:00 ロケ<br>映画「青い坂道」</p></div></div>
+<div class="chat__m"><span class="chat__a">小</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m"><span class="chat__a">森</span><div><small>森</small><p>了解です。おつかれさまでした</p></div></div>
+<div class="chat__m"><span class="chat__a">山</span><div><small>山田</small><p>バラエティ「週末さんぽ」<br>6:30〜20:00<br>ロケ</p></div></div>
+<div class="chat__m"><span class="chat__a">山</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m is-own"><div><p>CM撮影（飲料）<br>7:30〜20:00<br>ロケ</p></div></div>
+<p class="chat__d">10/21（水）</p>
+<div class="chat__m"><span class="chat__a">中</span><div><small>中島</small><p>おつかれさまです。<br>10/21 7:30〜18:00 ロケ<br>ドラマ「夜明けの駅」</p></div></div>
+<p class="chat__d">10/22（木）</p>
+<div class="chat__m"><span class="chat__a">中</span><div><small>中島</small><p>ドラマ「夜明けの駅」<br>5:00〜15:00<br>ロケ</p></div></div>
+<div class="chat__m"><span class="chat__a">中</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m is-own"><div><p>ロケ、積み込み 6:30から16:15まで。CM撮影（飲料）です</p></div></div>
+<div class="chat__m"><span class="chat__a">山</span><div><small>山田</small><p>おつかれさまです。<br>10/22 4:00〜17:00 ロケ<br>バラエティ「週末さんぽ」</p></div></div>
+<div class="chat__m"><span class="chat__a">小</span><div><small>小川</small><p>ロケ 5:30から18:00まで。映画「青い坂道」です</p></div></div>
+<p class="chat__d">10/23（金）</p>
+<div class="chat__m"><span class="chat__a">中</span><div><small>中島</small><p>ロケ、積み込み 4:30から14:15まで。ドラマ「夜明けの駅」です</p></div></div>
+<div class="chat__m"><span class="chat__a">中</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m"><span class="chat__a">森</span><div><small>森</small><p>了解です。おつかれさまでした</p></div></div>
+<div class="chat__m"><span class="chat__a">山</span><div><small>山田</small><p>ロケ、積み込み 4:30から14:15まで。バラエティ「週末さんぽ」です</p></div></div>
+<div class="chat__m"><span class="chat__a">山</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<p class="chat__d">10/24（土）</p>
+<div class="chat__m"><span class="chat__a">小</span><div><small>小川</small><p>おつかれさまです。<br>10/24 4:30〜9:15 積み込み<br>映画「青い坂道」</p></div></div>
+<div class="chat__m"><span class="chat__a">中</span><div><small>中島</small><p>ドラマ「夜明けの駅」<br>4:30〜14:00<br>ロケ</p></div></div>
+<div class="chat__m"><span class="chat__a">中</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m"><span class="chat__a">森</span><div><small>森</small><p>了解です。おつかれさまでした</p></div></div>
+<p class="chat__d">10/25（日）</p>
+<div class="chat__m is-own"><div><p>CM撮影（飲料）<br>7:30〜17:00<br>ロケ</p></div></div>
+<div class="chat__m is-own"><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m"><span class="chat__a">小</span><div><small>小川</small><p>ロケ 6:30から19:00まで。映画「青い坂道」です</p></div></div>
+<div class="chat__m"><span class="chat__a">山</span><div><small>山田</small><p>バラエティ「週末さんぽ」<br>7:30〜21:00<br>ロケ</p></div></div>
+<p class="chat__d">10/26（月）</p>
+<div class="chat__m"><span class="chat__a">山</span><div><small>山田</small><p>積み込み 4:30から9:15まで。ドラマ「夜明けの駅」です</p></div></div>
+<div class="chat__m"><span class="chat__a">山</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m"><span class="chat__a">森</span><div><small>森</small><p>了解です。おつかれさまでした</p></div></div>
+<div class="chat__m is-own"><div><p>ロケ 5:00から17:00まで。バラエティ「週末さんぽ」です</p></div></div>
+<div class="chat__m is-own"><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m"><span class="chat__a">中</span><div><small>中島</small><p>ロケ、積み込み 6:30から20:15まで。映画「青い坂道」です</p></div></div>
+<div class="chat__m"><span class="chat__a">森</span><div><small>森</small><p>了解です。おつかれさまでした</p></div></div>
+<p class="chat__d">10/27（火）</p>
+<div class="chat__m is-own"><div><p>ロケ、積み込み 7:30から20:15まで。バラエティ「週末さんぽ」です</p></div></div>
+<div class="chat__m"><span class="chat__a">小</span><div><small>小川</small><p>おつかれさまです。<br>10/27 6:30〜20:15 ロケと積み込み<br>CM撮影（飲料）</p></div></div>
+<p class="chat__d">10/28（水）</p>
+<div class="chat__m"><span class="chat__a">山</span><div><small>山田</small><p>ドラマ「夜明けの駅」<br>4:30〜15:00<br>ロケ</p></div></div>
+<div class="chat__m"><span class="chat__a">小</span><div><small>小川</small><p>おつかれさまです。<br>10/28 5:00〜15:00 ロケ<br>CM撮影（飲料）</p></div></div>
+<div class="chat__m"><span class="chat__a">小</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m"><span class="chat__a">森</span><div><small>森</small><p>了解です。おつかれさまでした</p></div></div>
+<div class="chat__m is-own"><div><p>おつかれさまです。<br>10/28 7:30〜20:00 ロケ<br>バラエティ「週末さんぽ」</p></div></div>
+<p class="chat__d">10/29（木）</p>
+<div class="chat__m"><span class="chat__a">山</span><div><small>山田</small><p>おつかれさまです。<br>10/29 6:30〜11:15 積み込み<br>ドラマ「夜明けの駅」</p></div></div>
+<div class="chat__m"><span class="chat__a">中</span><div><small>中島</small><p>映画「青い坂道」<br>6:00〜20:00<br>ロケ</p></div></div>
+<div class="chat__m"><span class="chat__a">中</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<p class="chat__d">10/30（金）</p>
+<div class="chat__m"><span class="chat__a">中</span><div><small>中島</small><p>積み込み 7:30から12:15まで。映画「青い坂道」です</p></div></div>
+<div class="chat__m"><span class="chat__a">山</span><div><small>山田</small><p>ロケ、積み込み 7:30から17:15まで。ドラマ「夜明けの駅」です</p></div></div>
+<div class="chat__m is-own"><div><p>ロケ、積み込み 6:30から18:15まで。バラエティ「週末さんぽ」です</p></div></div>
+<div class="chat__m"><span class="chat__a">小</span><div><small>小川</small><p>おつかれさまです。<br>10/30 7:00〜20:00 ロケ<br>CM撮影（飲料）</p></div></div>
+<div class="chat__m"><span class="chat__a">小</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<p class="chat__d">10/31（土）</p>
+<div class="chat__m"><span class="chat__a">小</span><div><small>小川</small><p>CM撮影（飲料）<br>5:30〜16:15<br>ロケ・積み込み</p></div></div>
+<div class="chat__m is-own"><div><p>バラエティ「週末さんぽ」<br>5:00〜17:00<br>ロケ</p></div></div>
+<div class="chat__m is-own"><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m"><span class="chat__a">山</span><div><small>山田</small><p>ロケ 4:00から18:00まで。ドラマ「夜明けの駅」です</p></div></div>
+<div class="chat__m"><span class="chat__a">山</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m"><span class="chat__a">中</span><div><small>中島</small><p>おつかれさまです。<br>10/31 7:30〜20:00 ロケ<br>映画「青い坂道」</p></div></div>
+<div class="chat__m"><span class="chat__a">森</span><div><small>森</small><p>了解です。おつかれさまでした</p></div></div>
+<p class="chat__d">11/1（日）</p>
+<div class="chat__m"><span class="chat__a">山</span><div><small>山田</small><p>積み込み 5:30から10:15まで。映画「青い坂道」です</p></div></div>
+<div class="chat__m is-own"><div><p>ロケ 6:30から17:15まで。ドラマ「夜明けの駅」です</p></div></div>
+<div class="chat__m"><span class="chat__a">森</span><div><small>森</small><p>了解です。おつかれさまでした</p></div></div>
+<div class="chat__m"><span class="chat__a">小</span><div><small>小川</small><p>おつかれさまです。<br>11/1 7:30〜17:15 ロケと積み込み<br>バラエティ「週末さんぽ」</p></div></div>
+<div class="chat__m"><span class="chat__a">中</span><div><small>中島</small><p>CM撮影（飲料）<br>7:30〜20:00<br>ロケ</p></div></div>
+<p class="chat__d">11/2（月）</p>
+<div class="chat__m"><span class="chat__a">小</span><div><small>小川</small><p>おつかれさまです。<br>11/2 5:30〜19:00 ロケ<br>バラエティ「週末さんぽ」</p></div></div>
+<div class="chat__m"><span class="chat__a">小</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<p class="chat__d">11/3（火）</p>
+<div class="chat__m is-own"><div><p>積み込み 7:30から12:15まで。ドラマ「夜明けの駅」です</p></div></div>
+<div class="chat__m"><span class="chat__a">中</span><div><small>中島</small><p>ロケ、積み込み 4:30から14:15まで。CM撮影（飲料）です</p></div></div>
+<div class="chat__m"><span class="chat__a">森</span><div><small>森</small><p>了解です。おつかれさまでした</p></div></div>
+<div class="chat__m"><span class="chat__a">山</span><div><small>山田</small><p>ロケ 4:30から18:15まで。映画「青い坂道」です</p></div></div>
+<p class="chat__d">11/4（水）</p>
+<div class="chat__m"><span class="chat__a">山</span><div><small>山田</small><p>おつかれさまです。<br>11/4 4:30〜18:15 ロケと積み込み<br>映画「青い坂道」</p></div></div>
+<div class="chat__m"><span class="chat__a">山</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m"><span class="chat__a">小</span><div><small>小川</small><p>ロケ、積み込み 5:30から19:15まで。バラエティ「週末さんぽ」です</p></div></div>
+<div class="chat__m is-own"><div><p>ロケ 6:30から20:00まで。ドラマ「夜明けの駅」です</p></div></div>
+<div class="chat__m is-own"><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m"><span class="chat__a">森</span><div><small>森</small><p>了解です。おつかれさまでした</p></div></div>
+<div class="chat__m"><span class="chat__a">中</span><div><small>中島</small><p>ロケ 7:00から21:00まで。CM撮影（飲料）です</p></div></div>
+<div class="chat__m"><span class="chat__a">中</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<p class="chat__d">11/5（木）</p>
+<div class="chat__m"><span class="chat__a">山</span><div><small>山田</small><p>映画「青い坂道」<br>4:30〜15:00<br>ロケ</p></div></div>
+<div class="chat__m"><span class="chat__a">山</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m is-own"><div><p>ドラマ「夜明けの駅」<br>5:00〜19:00<br>ロケ</p></div></div>
+<div class="chat__m is-own"><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m"><span class="chat__a">森</span><div><small>森</small><p>了解です。おつかれさまでした</p></div></div>
+<p class="chat__d">11/6（金）</p>
+<div class="chat__m"><span class="chat__a">山</span><div><small>山田</small><p>映画「青い坂道」<br>4:30〜15:00<br>ロケ</p></div></div>
+<div class="chat__m is-own"><div><p>ドラマ「夜明けの駅」<br>7:30〜19:15<br>ロケ・積み込み</p></div></div>
+<div class="chat__m"><span class="chat__a">中</span><div><small>中島</small><p>CM撮影（飲料）<br>7:30〜21:00<br>ロケ</p></div></div>
+<p class="chat__d">11/7（土）</p>
+<div class="chat__m is-own"><div><p>映画「青い坂道」<br>6:00〜16:00<br>ロケ</p></div></div>
+<div class="chat__m is-own"><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m"><span class="chat__a">小</span><div><small>小川</small><p>ロケ 7:00から19:00まで。ドラマ「夜明けの駅」です</p></div></div>
+<div class="chat__m"><span class="chat__a">小</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<p class="chat__d">11/8（日）</p>
+<div class="chat__m"><span class="chat__a">中</span><div><small>中島</small><p>積み込み 5:30から10:15まで。バラエティ「週末さんぽ」です</p></div></div>
+<div class="chat__m"><span class="chat__a">小</span><div><small>小川</small><p>ロケ 7:00から17:00まで。ドラマ「夜明けの駅」です</p></div></div>
+<div class="chat__m is-own"><div><p>ロケ 7:00から18:00まで。映画「青い坂道」です</p></div></div>
+<p class="chat__d">11/9（月）</p>
+<div class="chat__m"><span class="chat__a">山</span><div><small>山田</small><p>積み込み 7:30から12:15まで。CM撮影（飲料）です</p></div></div>
+<div class="chat__m"><span class="chat__a">山</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m"><span class="chat__a">森</span><div><small>森</small><p>了解です。おつかれさまでした</p></div></div>
+<div class="chat__m"><span class="chat__a">中</span><div><small>中島</small><p>おつかれさまです。<br>11/9 6:30〜17:00 ロケ<br>バラエティ「週末さんぽ」</p></div></div>
+<div class="chat__m is-own"><div><p>映画「青い坂道」<br>7:30〜19:15<br>ロケ・積み込み</p></div></div>
+<div class="chat__m is-own"><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m"><span class="chat__a">小</span><div><small>小川</small><p>ロケ、積み込み 6:30から19:15まで。ドラマ「夜明けの駅」です</p></div></div>
+<div class="chat__m"><span class="chat__a">小</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<p class="chat__d">11/10（火）</p>
+<div class="chat__m is-own"><div><p>映画「青い坂道」<br>4:30〜9:15<br>積み込み</p></div></div>
+<div class="chat__m is-own"><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<div class="chat__m"><span class="chat__a">中</span><div><small>中島</small><p>バラエティ「週末さんぽ」<br>4:30〜15:15<br>ロケ</p></div></div>
+<div class="chat__m"><span class="chat__a">森</span><div><small>森</small><p>了解です。おつかれさまでした</p></div></div>
+<div class="chat__m"><span class="chat__a">小</span><div><small>小川</small><p>ドラマ「夜明けの駅」<br>7:30〜20:00<br>ロケ</p></div></div>
+<div class="chat__m"><span class="chat__a">小</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div>
+<p class="chat__d">11/11（水）</p>
+<div class="chat__m"><span class="chat__a">山</span><div><small>山田</small><p>ロケ 5:30から17:00まで。CM撮影（飲料）です</p></div></div>
+<div class="chat__m is-own"><div><p>ロケ 7:00から19:00まで。映画「青い坂道」です</p></div></div>
+<div class="chat__m is-own"><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div></div></div>
+      <div class="chatnew" id="chatnew" hidden><div class="uic azp" role="img" aria-label="山田さんの今月の稼働は16日。1日が14回、0.5日が4回。働いた日が緑色のカレンダー"><div class="wrap" inert><div class="card"><div class="row"><div class="sub">今月の稼働（10月16日〜11月15日）</div><div class="cnav"><button>‹</button> <button disabled="">›</button></div></div><div class="big">16<span style="font-size:18px"> 日</span></div><div class="sub">1日 × 14　／　0.5日 × 4</div></div><div class="card"><div class="cal"><div class="h">日</div><div class="h">月</div><div class="h">火</div><div class="h">水</div><div class="h">木</div><div class="h">金</div><div class="h">土</div><div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d out"></div><div class="d full">16</div><div class="d">17</div><div class="d full">18</div><div class="d">19</div><div class="d full">20</div><div class="d">21</div><div class="d full">22</div><div class="d full">23</div><div class="d">24</div><div class="d full">25</div><div class="d half">26</div><div class="d">27</div><div class="d full">28</div><div class="d half">29</div><div class="d full">30</div><div class="d full">31</div><div class="d half">1</div><div class="d">2</div><div class="d full">3</div><div class="d full">4</div><div class="d full">5</div><div class="d full">6</div><div class="d">7</div><div class="d">8</div><div class="d half">9</div><div class="d">10</div><div class="d full">11</div><div class="d today">12<small>今日</small></div><div class="d">13</div><div class="d">14</div><div class="d">15</div></div><div class="legend"><span><i style="background:var(--g1)"></i>1日</span><span><i style="background:var(--g2);border:1px solid var(--g1)"></i>0.5日</span><span><i style="background:#fff;border:2px solid #1e1e1c"></i>今日</span></div></div><div class="card"><div class="ttl">申請・変更の状況</div><div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span>11/6 の修正</span><span class="pill ok">承認</span></div></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 経緯 ============ -->
+<section class="sec why" id="why" aria-labelledby="why-h">
+  <div class="wd">
+    <div class="head">
+      <h2 id="why-h"><span class="nb">LINEでの報告を、</span><span class="nb">2回作り変えました。</span></h2>
+      <p>運転手の私から社長に提案して、まず初版を作りました。毎日使ってみて残った困りごとを、次の版で直しています。</p>
+    </div>
+    <ol class="ver">
+      <li class="ver__s ver__a">
+        <div class="ver__h"><p>はじめ</p><h3>グループLINEで報告</h3></div>
+        <div class="ver__fig ver__fig--chat" aria-hidden="true"><div class="chat"><div class="chat__m is-own"><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div><div class="chat__m"><span class="chat__a">中</span><div><small>中島</small><p>バラエティ「週末さんぽ」<br>4:30〜15:15<br>ロケ</p></div></div><div class="chat__m"><span class="chat__a">森</span><div><small>森</small><p>了解です。おつかれさまでした</p></div></div><div class="chat__m"><span class="chat__a">小</span><div><small>小川</small><p>ドラマ「夜明けの駅」<br>7:30〜20:00<br>ロケ</p></div></div><div class="chat__m"><span class="chat__a">小</span><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div><p class="chat__d">11/11（水）</p><div class="chat__m"><span class="chat__a">山</span><div><small>山田</small><p>ロケ 5:30から17:00まで。CM撮影（飲料）です</p></div></div><div class="chat__m is-own"><div><p>ロケ 7:00から19:00まで。映画「青い坂道」です</p></div></div><div class="chat__m is-own"><div><span class="chat__ph"><small>アルコール検知器</small><i>0.00</i></span></div></div></div></div>
+        <p class="ver__p">全員が同じトークに投稿。同僚の勤務も、お互いに見えていました。</p>
+        <div class="ver__path"><p>自分の記録を見つけるまで</p><p class="ver__n"><b>3</b>手順</p><ol><li>トークを開く</li><li>過去へさかのぼる</li><li>自分の投稿を探す</li></ol></div>
+      </li>
+      <li class="ver__t">
+        <p class="ver__ng"><b>困りごと</b><span class="nb">書き方がばらばらで、</span><span class="nb">過去の記録も探しにくい</span></p><i aria-hidden="true"></i>
+        <p class="ver__up"><b>作り変え1回目</b><span class="nb">フォームで、</span><span class="nb">書き方をそろえる</span></p>
+      </li>
+      <li class="ver__s ver__b">
+        <div class="ver__h"><p>初版</p><h3>使い慣れたLINEを入口に</h3></div>
+        <div class="ver__fig ver__fig--v1" role="img" aria-label="初版の構成。公式アカウントのメニューに「稼働を報告」と「稼働を確認」があり、それぞれフォームとスプレッドシートにつながる">
+          <div class="v1" aria-hidden="true"><div class="v1__acc">稼働報告の公式アカウント</div><div class="v1__menu"><b>稼働を<br>報告</b><b>稼働を<br>確認</b></div><div class="v1__to"><span>Googleフォーム</span><span>スプレッドシート</span></div></div>
+        </div>
+        <p class="ver__p">LINEのメニューから、フォームで報告。記録はスプレッドシートで確認します。</p>
+        <div class="ver__path"><p>自分の記録を見つけるまで</p><p class="ver__n"><b>2</b>手順</p><ol><li>スプレッドシートを開く</li><li>自分の欄を探す</li></ol></div>
+      </li>
+      <li class="ver__t">
+        <p class="ver__ng"><b>まだ残った</b><span class="nb">スマホの小さい画面で、</span><span class="nb">スプレッドシートから</span><span class="nb">自分の欄を探す手間</span></p><i aria-hidden="true"></i>
+        <p class="ver__up"><b>作り変え2回目</b>一人ひとりに、専用ページを作る</p>
+      </li>
+      <li class="ver__s ver__c">
+        <div class="ver__h"><p>今の版（初版から約1か月後）</p><h3>報告も確認も、一つの画面で</h3></div>
+        <div class="ver__fig ver__fig--now" role="img" aria-label="今の版の構成。一人ひとりの専用ページの中に、出発・帰着チェック、稼働の報告、合計の確認と修正の申請がまとまっている"><div class="v2" aria-hidden="true"><p>山田さんの専用ページ</p><b>出発・帰着チェック</b><b>稼働を報告</b><b>合計を確認・修正を申請</b></div></div>
+        <p class="ver__p">開けば、自分の記録と合計が出ています。<span class="nb">開発に約2週間、</span><span class="nb">テストと改善に約2週間を</span><span class="nb">かけました。</span></p>
+        <div class="ver__path"><p>自分の記録を見つけるまで</p><p class="ver__n"><b>1</b>手順</p><ol><li>自分のページを開く</li></ol></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 担当と技術、切り替えの前に確かめたこと ============ -->
+<section class="sec tech" id="tech" aria-labelledby="tech-h">
+  <div class="wd">
+    <div class="head"><h2 id="tech-h"><span class="nb">決めたのは私、</span><span class="nb">実装はAIと。</span></h2></div>
+    <div class="who">
+      <div><h3>私が決めたこと</h3><ul><li>必要な機能</li><li>使うツール</li><li>画面の流れと、見える範囲</li><li>新しい版に切り替える時期</li></ul></div>
+      <div><h3>Claudeと進めたこと</h3><ul><li>画面の実装</li><li>記録・集計・PDF作成の処理</li></ul><p>処理は、Googleのサービスを動かすApps Scriptという仕組みで作っています。</p></div>
+      <div id="move"><h3>私が確かめたこと</h3><ul><li>初版と並行して記録し、全員の日数が一致</li><li>社員と社長の手順を、最後まで操作</li></ul><p>この確認で、専用ページが開けない、修正申請が途中で止まるという不具合を見つけ、直してから切り替えました。</p></div>
+    </div>
+    <div class="arch" role="img" aria-label="構成図。社員と社長のスマホの画面はHTML・CSS・JavaScript。Google Apps Scriptが受け取り、記録と設定をスプレッドシートに、写真と締めファイルをGoogle Driveに保存する">
+      <div aria-hidden="true"><small>画面</small><b>社員・社長の専用ページ</b><span>HTML / CSS / JavaScript</span></div>
+      <i aria-hidden="true"></i>
+      <div aria-hidden="true"><small>処理</small><b>Google Apps Script</b><span>記録・権限・集計・PDF</span></div>
+      <i aria-hidden="true"></i>
+      <div class="arch__two" aria-hidden="true"><div><small>記録</small><b>Googleスプレッドシート</b><span>毎日バックアップ</span></div><div><small>ファイル</small><b>Google Drive</b><span>写真・締めファイル</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 設計の判断：人 ============ -->
+<section class="sec human" id="design" aria-labelledby="design-h">
+  <div class="wd">
+    <h2 id="design-h"><span class="nb">同僚の勤務は、</span><span class="nb">あえて見せない。</span></h2>
+    <div class="human__in">
+      <div class="human__copy">
+        <p class="human__q">「あの人のほうが、<span class="nb">楽な仕事ばかりだ。」</span></p>
+        <p>全員の勤務が毎日目に入ると、人はつい比べてしまいます。仕事の中身は日によって違うのに、比べることが不満やもめごとの種になることもあります。</p>
+        <p>だから、社員に見えるのは自分の記録だけにしました。<b>人と比べず、自分の仕事に集中してもらうためです。</b></p>
+        <p class="human__me">全員分を見せることも、技術的にはできます。それでも見せないと決めたのは、同じ職場で働く人の気持ちを考えたからです。実装はAIと進めても、こうした判断は、現場にいる私の仕事だと考えています。</p>
+      </div>
+      <div class="human__view"><p class="who">見る人を切り替える</p><div class="swap is-tap" role="group" aria-label="役割の切り替え"><button type="button" data-role="0" aria-pressed="true">社員</button><button type="button" data-role="1" aria-pressed="false">管理者</button><button type="button" data-role="2" aria-pressed="false">社長</button></div>
+        <div class="see is-tap" data-on="0"><p class="tap"><b>さわれます</b>同僚の記録を押す</p><p class="see__t"><span>見える勤務記録</span><b role="status">自分だけ</b></p><ul role="group" aria-label="社員ごとの勤務記録"><li><i>森</i><span>森<small>社長</small></span><em style="--d:12"></em><b>12日</b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></li><li><i>中</i><span>中島<small>管理者</small></span><em style="--d:16.5"></em><b>16.5日</b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></li><li class="is-me"><i>山</i><span>山田</span><em style="--d:17"></em><b>17日</b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></li><li><i>田</i><span>田中</span><em style="--d:19.5"></em><b>19.5日</b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></li><li><i>小</i><span>小川</span><em style="--d:16.5"></em><b>16.5日</b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></li></ul><p class="see__n">名前と日数は架空です。</p><p class="vh see__s" role="status"></p></div></div>
+    </div>
+    <details class="fold"><summary>役割ごとに、できることの表を見る</summary>
+        <p>管理者は、社長を手伝う人のための役割です。全員の記録を見て直せますが、申請を承認できるのは社長だけです。</p>
+        <table class="can"><caption class="vh">役割ごとにできること</caption>
+          <thead><tr><th scope="col">できること</th><th scope="col">社員</th><th scope="col">管理者</th><th scope="col">社長</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">自分の報告と確認</th><td>○</td><td>○</td><td>○</td></tr>
+            <tr><th scope="row">修正の申請</th><td>○</td><td>直接修正</td><td>直接修正</td></tr>
+            <tr><th scope="row">全員の稼働を見る</th><td>－</td><td>○</td><td>○</td></tr>
+            <tr><th scope="row">申請の承認・却下</th><td>－</td><td>－</td><td>○</td></tr>
+            <tr><th scope="row">社員の権限と設定の変更</th><td>－</td><td>－</td><td>○</td></tr>
+          </tbody></table></details>
+  </div>
+</section>
+
+<!-- ============ 設計の判断：入力と確認 ============ -->
+<section class="sec input" id="input" aria-labelledby="input-h">
+  <div class="wd">
+    <div class="head"><h2 id="input-h"><span class="nb">使う人を、</span><span class="nb">迷わせない。</span></h2></div>
+    <div class="duo duo--in">
+      <div class="duo__i">
+        <h3>時刻は、<span class="nb">もう入っている</span></h3>
+        <p>出発と帰着のチェックをした時刻が、15分単位で報告に入ります。実際と違うときは、その場で直せます。</p>
+        <div class="azp mini auto" role="img" aria-label="報告の画面。出発07:10は開始07:15に、帰着19:45は終了19:45に、自動で入っている"><div aria-hidden="true"><div class="got"><p><span>開始</span><b>07:15</b></p><p><span>終了</span><b>19:45</b></p></div><div class="note info"><b>チェック時刻を自動入力</b><br>出発 07:10 → 開始 07:15<span class="nb">（15分単位）</span><br>帰着 19:45 → 終了 19:45</div></div></div>
+      </div>
+      <div class="duo__i">
+        <h3>昨日と同じなら、<span class="nb">ワンタッチ</span></h3>
+        <p>番組と車両は、前回の報告から呼び出せます。違う現場の日は、一覧から選びます。</p>
+        <div class="azp mini is-tap is-fresh" id="again"><p class="tap"><b>さわれます</b>緑のボタンを押す</p><button class="btn w ghost nudge" type="button">昨日（11/11）の番組・車両を使う</button><div class="got"><p><span>番組名</span><b>まだ入っていません</b></p><p><span>車両</span><b>まだ入っていません</b></p></div><p class="got__n" role="status">押すと、番組と車両が一度に入ります。</p></div>
+      </div>
+    </div>
+    <div class="duo">
+      <div class="duo__i">
+        <h3>1日分か0.5日分かを、<span class="nb">人に選ばせない</span></h3>
+        <p>本人に選ばせると、迷ったり、人によって判断がずれたりします。選ぶのは、その日にした仕事だけ。何日分になるかは、会社のルールどおりにシステムが決めます。</p>
+        <div class="azp mini is-tap" id="mini"><p class="tap"><b>さわれます</b>「ロケ」を足してみる</p><p class="l2">稼働内容（複数選べます）</p><div class="chips"><label class="chip"><input type="checkbox" value="ロケ"><span>ロケ</span></label><label class="chip"><input type="checkbox" value="ロケハン"><span>ロケハン</span></label><label class="chip"><input type="checkbox" value="移動日"><span>移動日</span></label><label class="chip"><input type="checkbox" value="搬入出"><span>搬入出</span></label><label class="chip"><input type="checkbox" value="積み替え"><span>積み替え</span></label><label class="chip"><input type="checkbox" value="積み込み"><span>積み込み</span></label><label class="chip"><input type="checkbox" value="ばらし"><span>ばらし</span></label><label class="chip"><input type="checkbox" value="送迎のみ"><span>送迎のみ</span></label></div><div class="days" id="days" data-v="0.5"><p class="days__n" aria-hidden="true"><b>0.5</b>日分</p><div class="days__bar" aria-hidden="true"><i></i></div><p class="days__why" role="status">「積み込み」だけの日は、0.5日分。</p><p class="days__next">「ロケ」を足すと？</p></div></div>
+        <p class="fine">ロケハンは撮影場所の下見、ばらしは撮影後の片付けのことです。</p>
+        <details class="fold"><summary>判定のコードを見る（体験デモのもの）</summary><pre class="code" tabindex="0" aria-label="体験デモの判定処理"><code><span>// 1日になる稼働内容は、設定画面から変えられる</span>
+const FULL_JOBS = ["ロケ", "ロケハン", "移動日"];
+
+const typeOf = (jobs) =&gt;
+  jobs.some((j) =&gt; FULL_JOBS.indexOf(j) &gt;= 0)
+    ? "1日" : "0.5日";</code></pre></details>
+      </div>
+      <div class="duo__i">
+        <h3>深夜は「26時」の<span class="nb">まま入力する</span></h3>
+        <p>ロケの現場では、日付をまたぐ時刻を26:00のように呼びます。翌日の日付に直さず、いつもの呼び方で終了時刻を選べます。</p>
+        <div class="late" role="img" aria-label="11月12日の開始13時から、終了26時までを1件の報告として扱う図">
+          <p class="late__n" aria-hidden="true">26:00</p>
+          <div class="late__bar"><i></i></div>
+          <div class="late__ax"><span style="left:4.17%">13時</span><span style="left:50%">0時</span><span style="left:58.33%" class="hit">26時（翌2時）</span></div>
+          <p>11月12日の報告、1件として記録</p>
+        </div>
+        <div class="late__try"><button type="button" class="tapbtn" id="night">このページも、26時にしてみる</button><a class="more" id="night-go" href="#main" hidden>冒頭も夜になりました ↑</a></div>
+        <h3 class="duo__h">確認が残ったまま、<span class="nb">締められない</span></h3>
+        <p>修正の申請が残っていると、給料の計算に使う「締めファイル」は作れません。古い日数のまま計算に進まないよう、画面が先に止めます。</p>
+        <div class="azp stop" role="img" aria-label="社長の画面。承認待ちの申請が1件あります。先に確認してください、と表示され、締めファイルを作れない"><div aria-hidden="true"><p class="ttl">締めファイルを作る</p><p class="note dan">承認待ちの申請が 1 件あります。先に確認してください。</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 体験デモ（az-demo.js は本体と同じもの） ============ -->
+<section class="sec demo" id="flow" aria-labelledby="demo-h">
+  <div class="wd">
+    <div class="head"><h2 id="demo-h"><span class="nb">朝の記録が、</span><span class="nb">月末の集計になるまで。</span></h2><p>架空のデータで動く体験版です。社員の<b>山田さん</b>として報告し、社長の<b>森さん</b>に切り替えて、集計を見てみてください。報告の時刻は、出発と帰着のチェックをもとに、一番近い15分に合わせて入ります。</p></div>
+    <div class="azstage" id="demo" data-azdemo tabindex="-1">
+          <div class="demo-head">
+            <p class="demo-kicker">INTERACTIVE DEMO</p>
+            <h3>このスマホは、<span class="nb">本当に動きます。</span></h3>
+            <p class="demo-note">青い枠の付いたボタンから押してみてください。架空のデータなので、何を押しても大丈夫です。実際の撮影・送信・保存は行いません。</p>
+            <p class="azstage__label">社長の画面にも切り替えられます</p>
+            <div class="azseg" role="group" aria-label="画面の切りかえ">
+              <button type="button" data-azrole="山田" aria-pressed="true">社員の画面</button>
+              <button type="button" data-azrole="森" aria-pressed="false">社長の画面</button>
+            </div>
+          </div>
+          <div class="azstage__phone">
+            <div class="azp-device">
+              <div class="azp-screen azp">
+                <div class="azp-sb" aria-hidden="true"><span class="azp-time"></span><span class="r"><b></b><i></i></span></div>
+                <div class="azp-scroll"><div class="wrap"><div id="az-top"></div><div id="az-view"></div></div></div>
+                <div id="az-back" class="backbar hidden"><button data-a="backToMe">自分のページに戻る</button></div>
+                <div id="az-sheet" class="sheet hidden"><div class="sheet-in" id="az-sheetIn"></div></div>
+                <div id="az-toast" role="status" aria-live="polite"></div>
+                <div id="az-busy"></div>
+                <div role="dialog" aria-labelledby="az-question" id="az-dlg" class="azp-dlg hidden"></div>
+                <span class="azp-home" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+          <div class="azstage__side">
+            <ol class="azsteps" data-azsteps></ol>
+            <p class="azstage__note">社員と社長の専用画面を再現。<br>実装には<span style="white-space:nowrap">Google Apps Script</span>を使用。</p>
+          </div>
+        </div>
+  </div>
+</section>
+
+<!-- ============ 社員の報告が、社長の表に届く ============ -->
+<section class="sec live is-fresh" id="live" data-mode="qr" aria-labelledby="live-h">
+  <div class="wd">
+    <div class="head"><h2 id="live-h"><span class="nb">社員が報告すると、</span><span class="nb">社長の表に届く。</span></h2>
+      <p>あなたが社員の山田さんになって、今日の仕事を報告してみてください。社長が見ている表で、山田さんの日数が増えます。</p></div>
+    <div class="live__in">
+      <div class="live__p">
+        <p class="live__who"><b>1</b>あなたは、社員の山田さん</p>
+        <div class="live__d is-tap"><p class="tap"><b>さわれます</b>「報告する」を押す</p>
+          <p class="live__n"><span>勤怠管理</span>山田 さん</p>
+          <p class="live__l">今日した仕事</p>
+          <div class="live__j"><button type="button" data-job="ロケ" aria-pressed="true">ロケ<small>1日分</small></button><button type="button" data-job="積み込み" aria-pressed="false">積み込み<small>0.5日分</small></button></div>
+          <button type="button" class="live__go nudge" id="live-go">報告する</button>
+          <p class="live__m">体験用に簡略にしたダミー画面です。</p>
+        </div>
+      </div>
+      <div class="live__w" aria-hidden="true"><span>報告が届く</span><i></i><i></i><i></i></div>
+      <div class="live__b">
+        <p class="live__who"><b>2</b>社長が見ている画面</p>
+        <div class="live__s">
+          <h3>全員の、今月働いた日数</h3>
+          <p class="live__l">給料は、この日数をもとに計算します。</p>
+          <table><tbody>
+            <tr><th scope="row">森</th><td><i style="--d:12"></i></td><td><b>12</b>日分</td></tr>
+            <tr><th scope="row">中島</th><td><i style="--d:16.5"></i></td><td><b>16.5</b>日分</td></tr>
+            <tr class="is-y"><th scope="row">山田 <small>あなた</small></th><td><i style="--d:16"></i></td><td><em></em><b>16</b>日分</td></tr>
+            <tr><th scope="row">田中</th><td><i style="--d:19.5"></i></td><td><b>19.5</b>日分</td></tr>
+            <tr><th scope="row">小川</th><td><i style="--d:16.5"></i></td><td><b>16.5</b>日分</td></tr>
+          </tbody></table>
+          <p class="live__a" role="status">山田さんの今日の報告は、まだ届いていません。</p>
+        </div>
+      </div>
+      <div class="live__q">
+        <div class="qr"></div>
+        <div>
+          <h3>あなたのスマホからも、<span class="nb">本当に送れます。</span></h3>
+          <p>このQRコードをカメラで読み取ると、山田さんの報告画面がスマホに開きます。そこで報告すると、上の表の日数が増えます。</p>
+          <p class="live__c" role="status"><i></i><span>QRコードを準備しています</span></p>
+          <button type="button" class="more" id="live-again" hidden>つなぎ直す</button>
+        </div>
+      </div>
+      <p class="live__sp">PCで開くと、手元のスマホで報告して、PCの表に届くところも試せます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 設計の判断：写真 ============ -->
+<section class="sec photo" id="photo" aria-labelledby="photo-h">
+  <div class="wd">
+      <div class="head photo__copy"><h2 id="photo-h"><span class="nb">撮ったあとの管理まで、</span><span class="nb">先に決めておく。</span></h2><p>写真は毎日増えます。<b>社員がするのは、撮って送るところまで。</b>あとは自動で進みます。</p></div>
+      <ol class="pipe">
+        <li><div class="pipe__f pipe__f--cam" aria-hidden="true"><img alt="" width="320" height="200" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20200%22%3E%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22%233a3a3c%22/%3E%3Cg%20transform%3D%22rotate%280%20160%20100%29%22%3E%3Crect%20x%3D%2240%22%20y%3D%2236%22%20width%3D%22240%22%20height%3D%22140%22%20rx%3D%2212%22%20fill%3D%22%23eef5ea%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22148%22%20width%3D%22240%22%20height%3D%2220%22%20fill%3D%22%239cc79a%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2258%22%20width%3D%2258%22%20height%3D%2272%22%20rx%3D%224%22%20fill%3D%22%23b9c7cf%22/%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2281%22%20r%3D%2213%22%20fill%3D%22%2353708e%22/%3E%3Cpath%20d%3D%22M62%20123v-6q23-35%2046%200v6%22%20fill%3D%22%2353708e%22/%3E%3Ctext%20x%3D%22164%22%20y%3D%22125%22%20font-size%3D%2211%22%20fill%3D%22%23476178%22%3ESAMPLE%3C/text%3E%3Crect%20x%3D%22128%22%20y%3D%2262%22%20width%3D%22120%22%20height%3D%229%22%20rx%3D%224%22%20fill%3D%22%239fb2a7%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2282%22%20width%3D%2290%22%20height%3D%229%22%20rx%3D%224%22%20fill%3D%22%239fb2a7%22/%3E%3Crect%20x%3D%22128%22%20y%3D%22102%22%20width%3D%22110%22%20height%3D%229%22%20rx%3D%224%22%20fill%3D%22%239fb2a7%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%22196%22%20font-size%3D%2211%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%3C/text%3E%3C/g%3E%3C/svg%3E"><i></i></div><b>撮る</b><p>免許証は、その場でカメラが開きます。10分以上前の画像は、送れないようにしています。</p></li>
+        <li><div class="pipe__f pipe__f--min" aria-hidden="true"><span></span><img alt="" width="320" height="200" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20200%22%3E%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22%233a3a3c%22/%3E%3Cg%20transform%3D%22rotate%280%20160%20100%29%22%3E%3Crect%20x%3D%2240%22%20y%3D%2236%22%20width%3D%22240%22%20height%3D%22140%22%20rx%3D%2212%22%20fill%3D%22%23eef5ea%22/%3E%3Crect%20x%3D%2240%22%20y%3D%22148%22%20width%3D%22240%22%20height%3D%2220%22%20fill%3D%22%239cc79a%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2258%22%20width%3D%2258%22%20height%3D%2272%22%20rx%3D%224%22%20fill%3D%22%23b9c7cf%22/%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2281%22%20r%3D%2213%22%20fill%3D%22%2353708e%22/%3E%3Cpath%20d%3D%22M62%20123v-6q23-35%2046%200v6%22%20fill%3D%22%2353708e%22/%3E%3Ctext%20x%3D%22164%22%20y%3D%22125%22%20font-size%3D%2211%22%20fill%3D%22%23476178%22%3ESAMPLE%3C/text%3E%3Crect%20x%3D%22128%22%20y%3D%2262%22%20width%3D%22120%22%20height%3D%229%22%20rx%3D%224%22%20fill%3D%22%239fb2a7%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2282%22%20width%3D%2290%22%20height%3D%229%22%20rx%3D%224%22%20fill%3D%22%239fb2a7%22/%3E%3Crect%20x%3D%22128%22%20y%3D%22102%22%20width%3D%22110%22%20height%3D%229%22%20rx%3D%224%22%20fill%3D%22%239fb2a7%22/%3E%3Ctext%20x%3D%22160%22%20y%3D%22196%22%20font-size%3D%2211%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%3E%3C/text%3E%3C/g%3E%3C/svg%3E"><em>最大1,280px</em></div><b>縮める</b><p>送る前に、スマホの中で小さくします。1枚は平均で約0.26MBです。</p></li>
+        <li><div class="pipe__f pipe__f--dir" aria-hidden="true"><span>11月</span><span>10月</span><span>9月</span></div><b>しまう</b><p>Google Driveの月別フォルダに自動で保存。社長は時刻を押すと写真を見られます。</p></li>
+        <li><div class="pipe__f pipe__f--old" aria-hidden="true"><span>保存中　5年</span><span>期限を過ぎた月</span></div><b>整理する</b><p>5年を過ぎた月のフォルダは、自動でゴミ箱へ移す設計です。</p></li>
+      </ol>
+      <div class="cap">
+        <p class="cap__a">約<b>4.7</b>GB</p>
+        <div class="cap__view">
+          <p class="cap__q">5年分の写真は、Googleの無料枠に収まる計算です。</p>
+          <div class="cap__bar" role="img" aria-label="無料枠15GBのうち、5年分の写真は約4.7GB"><i></i><span>5年分の写真<b>約4.7GB</b></span><span>無料枠<b>15GB</b></span></div>
+          <details class="fold"><summary>計算の内訳を見る</summary><p>1枚の容量は、実際に保存された直近50枚の平均で約0.26MB。枚数は、5人が月20日、1日3枚ずつ撮った場合で、5年で18,000枚です。無料枠はGmailなどと共通です。</p></details>
+        </div>
+      </div>
+  </div>
+</section>
+
+<section class="end" aria-labelledby="end-h">
+  <div class="wd">
+    <h2 id="end-h"><span class="nb">作って、使って、</span><span class="nb">また直す。</span></h2>
+    <p>社長からは、月末の集計が楽になり、シンプルで使いやすいという感想をもらいました。社員にとっては、報告先が一つになり、自分の記録を確かめやすくなっています。</p>
+    <p>身近な不便に気づき、提案し、使いながら良くしていく。<span class="nb">これからは、</span><span class="nb">開発の仕事として</span><span class="nb">続けていきたいことです。</span></p>
+    <div class="end__go"><a class="cta cta--w" href="https://soh-niijima-portfolio.netlify.app/">← ポートフォリオサイトに戻る</a><a class="more" href="https://github.com/412s03/soh-portfolio/blob/main/az-demo.js" target="_blank" rel="noopener noreferrer">デモのコードをGitHubで見る ↗</a></div>
+    <p class="fine">画面の名前・番組名・車両ナンバー・日数は、すべて架空です。GitHubで公開しているのは体験デモのコードで、社内システムのコードと実データは含みません。</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="wd foot__in"><div class="foot__me"><a class="logo" href="https://soh-niijima-portfolio.netlify.app/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 10h7" stroke="#2865D9" stroke-width="1.6"/></svg>SOH NIIJIMA</a><small>制作　新島 壮</small></div><a href="#main">ページの先頭へ ↑</a></div></footer>
+<script src="az-demo.js"></script>
+<script src="kintai-qr.js"></script>
+<script src="kintai.js"></script>
+</body>
+</html>

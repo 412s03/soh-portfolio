@@ -1,5 +1,5 @@
 /* =========================================================
-   Az稼働 — 実際のシステム（Google Apps Script の Webアプリ）の画面と操作を、
+   勤怠管理 — 実際のシステム（Google Apps Script の Webアプリ）の画面と操作を、
    ダミーデータでブラウザだけで動くように再現したデモ。
    画面の組み立て（HTML/CSS）は本番のコードをもとにしています。
    サーバー通信（google.script.run）の部分だけ、ブラウザ内の処理に置きかえています。
@@ -202,7 +202,7 @@
   }
   function renderTop() {
     const me = H.me;
-    let h = '<div class="hd"><div><div class="sub">Az稼働</div><div class="nm">' + esc(me.name) + ' さん</div></div><span class="badge">' + esc(me.role) + "</span></div>"
+    let h = '<div class="hd"><div><div class="sub">勤怠管理</div><div class="nm">' + esc(me.name) + ' さん</div></div><span class="badge">' + esc(me.role) + "</span></div>"
       + '<div class="own"><span>🔒</span><span>' + (me.admin
         ? "<b>" + esc(me.name) + "さん専用の" + (me.boss ? "社長" : "管理者") + "ページ</b>です。全員の稼働を直せるので、このURLは誰にも教えないでください。"
         : "<b>" + esc(me.name) + "さん専用のページ</b>です。見られるのはあなたの稼働だけです。URLは人に教えないでください。") + "</span></div>";
@@ -489,7 +489,7 @@
   /* ---------- 全体（管理者） ---------- */
   const heatColor = (x) => (x <= 0 ? "" : x < 10 ? "var(--h1)" : x < 13 ? "var(--h2)" : "var(--h3)");
   function renderAll() {
-    let h = '<button class="btn w pri" style="margin:0 0 12px" data-a="previewClosing">締め帳票の見本を見る</button><div class="card"><div class="ttl">今日の動き　' + md(A.today) + "（" + wd(A.today) + '）</div><table class="tb"><tr><th>社員</th><th>出発</th><th>帰着</th><th>報告</th></tr>'
+    let h = '<button class="btn w pri" style="margin:0 0 12px" data-a="previewClosing">締めファイルの見本を見る</button><div class="card"><div class="ttl">今日の動き　' + md(A.today) + "（" + wd(A.today) + '）</div><table class="tb"><tr><th>社員</th><th>出発</th><th>帰着</th><th>報告</th></tr>'
       + A.todayList.map((t) => '<tr><td><button class="lnk" style="font-size:14px" data-a="viewPerson" data-v="' + esc(t.name) + '">' + esc(t.name) + "</button></td>"
         + "<td>" + (t.dep ? '<button class="lnk" data-a="photo" data-v="dep">' + t.dep.time + "</button>" : "") + "</td>"
         + "<td>" + (t.ret ? '<button class="lnk" data-a="photo" data-v="ret">' + t.ret.time + "</button>" : t.dep ? '<span class="pill info">稼働中</span>' : "") + "</td>"
@@ -558,7 +558,7 @@
     S.f.closing=1;renderGuide();
     const rows=A.totals.map(t=>'<tr><td>'+esc(t.name)+'</td><td>'+t.full+'</td><td>'+t.half+'</td><td>'+t.bonus+'</td><td><b>'+t.pay+'</b></td></tr>').join("");
     const parts=A.totals.map(t=>'<details><summary>'+esc(t.name)+'　'+t.pay+'日</summary>'+ (A.days[t.name].map(r=>'<p>'+md(r.date)+'　'+esc(r.start)+' – '+esc(r.end)+'　'+esc(r.type)+'</p>').join("")||'記録なし')+'</details>').join("");
-    openSheet(head("締め帳票の見本")+'<div class="paper"><small>AZ　 /　SAMPLE</small><h3>月間稼働集計</h3><p>'+A.cycle.label+'</p><table class="tb"><tr><th>氏名</th><th>1日</th><th>半日</th><th>加算</th><th>計</th></tr>'+rows+'</table><h4>個人別の明細</h4>'+parts+'</div><p class="hint">デモ用の仮集計です。未承認の変更は含みません。</p>');
+    openSheet(head("締めファイルの見本")+'<div class="paper"><small>見本</small><h3>月間稼働集計</h3><p>'+A.cycle.label+'</p><table class="tb"><tr><th>氏名</th><th>1日</th><th>半日</th><th>加算</th><th>計</th></tr>'+rows+'</table><h4>個人別の明細</h4>'+parts+'</div><p class="hint">デモ用の仮集計です。未承認の変更は含みません。</p>');
   }
   function renderStaff() {
     const boss = A.canDecide; let h = '<div class="card"><div class="ttl">社員</div>';
@@ -636,9 +636,10 @@
       ["全体を見る", "今日の出発・帰着、連勤の注意、2週間の拘束時間", !!S.f.all],
       ["社員の報告を修正する", "「全体」で社員名を選び、報告を修正。", !!S.f.viewed],
       ["社員を追加する","「社員・設定」で、架空の名前を登録できます。", !!S.f.staff],
-      ["締め帳票を見る", "「全体」で月間の集計と個人別明細を確認。", !!S.f.closing],
+      ["締めファイルを見る", "「全体」で月間の集計と個人別明細を確認。", !!S.f.closing],
     ];
-    ol.innerHTML = list.map((x, i) => '<li class="' + (x[2] ? "is-done" : "") + '"><span class="azsteps__n">' + (x[2] ? "✓" : i + 1) + "</span><div><b>" + x[0] + "</b><small>" + x[1] + "</small></div></li>").join("");
+    const next = list.findIndex((x) => !x[2]), first = !list.some((x) => x[2]);
+    ol.innerHTML = list.map((x, i) => '<li class="' + (x[2] ? "is-done" : i === next ? "is-next" : "") + '"><span class="azsteps__n">' + (x[2] ? "✓" : i + 1) + "</span><div><b>" + x[0] + (i === next ? "<em>" + (first ? "まずはここ" : "つぎはここ") + "</em>" : "") + "</b><small>" + x[1] + "</small></div></li>").join("");
   }
 
   /* ---------- スマホの枠を、置き場所の幅に合わせて縮める ---------- */
@@ -655,6 +656,23 @@
     seg.forEach((x) => x.setAttribute("aria-pressed", x === b)); closeSheet(); $("dlg").classList.add("hidden"); render(); scrollTop();
   }));
 
-
   render();
+
+  /* ---------- まだ触っていない人へ：指がボタンを押してみせる。一度触ったら消える ---------- */
+  const hint = document.createElement("div"); hint.className = "azhint"; hint.setAttribute("aria-hidden", "true");
+  hint.innerHTML = '<p class="azhint__t"><b>さわれます</b><span></span></p><i class="azhint__r"></i><svg class="azhint__f" viewBox="0 0 24 24"><path d="M8 2a2 2 0 0 0-2 2v10.5l-.76-.76a2 2 0 0 0-2.83 2.82l3.6 3.6C7.5 21.14 9.2 22 12 22h2a8 8 0 0 0 8-8v-3a2 2 0 1 0-4 0v-1a2 2 0 0 0-4 0V9a2 2 0 0 0-4 0V4a2 2 0 0 0-2-2z"/></svg>';
+  wrapEl.append(hint);
+  const device = Q(".azp-device");
+  function aim() {
+    const b = Q("#az-view .bigbtn") || Q('[data-a="go"][data-v="req"]');
+    const w = wrapEl.getBoundingClientRect(), r = b && b.getBoundingClientRect(), s = Q(".azp-scroll").getBoundingClientRect();
+    hint.querySelector("span").textContent = b && b.classList.contains("bigbtn") ? "緑のボタンを押す" : "「申請」を押す";
+    hint.classList.toggle("is-blind", !r || r.top < s.top || r.bottom > s.bottom);
+    if (r) for (const [k, v] of [["x", r.left - w.left], ["y", r.top - w.top], ["w", r.width], ["h", r.height]]) hint.style.setProperty("--" + k, v.toFixed(1) + "px");
+  }
+  const touched = () => { hint.classList.add("is-off"); device.removeEventListener("pointerdown", touched); device.removeEventListener("click", touched); };
+  device.addEventListener("pointerdown", touched); device.addEventListener("click", touched);
+  Q(".azp-scroll").addEventListener("scroll", aim, { passive: true });
+  aim(); addEventListener("resize", aim); seg.forEach((b) => b.addEventListener("click", () => setTimeout(aim, 60)));
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) aim(); hint.classList.toggle("is-on", e.isIntersecting); }, { threshold: .35 }).observe(wrapEl);
 })();

@@ -66,8 +66,8 @@
         <div class="statement">
           <h2>アイデアを、使える形に<span>。</span></h2>
           <p>Webサイトのデザインから、<br>日々の手間を減らす業務アプリの開発まで。</p>
-          <div class="hero__cta"><a class="btn" href="#case">制作実績を見る <i class="arr arr--down" aria-hidden="true"></i></a>
-          <a class="story" href="#demo">勤怠デモを試す ↓</a></div>
+          <div class="hero__cta"><a class="btn" href="kintai.html">勤怠管理の開発事例を読む <i class="arr" aria-hidden="true"></i></a>
+          <a class="story" href="#case">制作実績を見る ↓</a></div>
         </div>
         </div><div class="study">
           <div class="board">
@@ -90,19 +90,34 @@
           <p class="eyebrow">01　/　Field Notes</p>
           <h2 id="case-title" class="h2">ロケバス会社の<br class="sp">勤怠管理システム</h2>
           <p class="lead">LINEで行っていた稼働報告を、まずフォームとスプレッドシートの仕組みに。使って見えた不便を直し、報告から社長の確認・集計までを一つの専用Webシステムにまとめ直しました。</p>
-          <div class="shead__links">
-            <a href="case.html" class="btn">課題と設計の工夫を読む　→</a>
-            <a class="git-source" href="https://github.com/412s03/soh-portfolio/blob/main/az-demo.js" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">&lt;/&gt;</span> GitHubでデモのコードを見る<i class="arr arr--out" aria-hidden="true"></i></a>
-          </div>
         </header>
+
+        <!-- いちばん見てほしい事例ページ（kintai.html）への入口。カードのどこを押しても開く -->
+        <div class="cs" data-cs>
+          <div class="cs__t">
+            <p class="cs__k">いちばん見てほしい作品です</p>
+            <h3 class="cs__h"><span>運転手の私が、</span><span class="cs__g">社長に提案して作りました。</span></h3>
+            <p class="cs__p">LINEの報告を数え直していた月末が、画面を開くだけに。作った理由と直した過程を、画面を触りながら読めます。</p>
+            <a class="cs__go" href="kintai.html">開発事例を読む<span aria-hidden="true"><i class="arr"></i></span></a>
+          </div>
+          <div class="cs__v" aria-hidden="true">
+            <figure><figcaption>以前のグループLINE</figcaption><img src="assets/shots/case-before.webp" alt="" width="638" height="1286"></figure>
+            <figure><figcaption>今の社長の画面</figcaption><img src="assets/shots/case-after.webp" alt="" width="638" height="1286"></figure>
+          </div>
+          <ul class="cs__q">
+            <li><a href="kintai.html#design">同僚の勤務を、あえて見せない理由<i class="arr" aria-hidden="true"></i></a></li>
+            <li><a href="kintai.html#why">使いながら、2回作り変えた経緯<i class="arr" aria-hidden="true"></i></a></li>
+            <li><a href="kintai.html#tech">AIに任せたこと、自分で決めたこと<i class="arr" aria-hidden="true"></i></a></li>
+          </ul>
+        </div>
 
         <!-- 本番のシステムと同じ画面・操作を、ダミーデータで再現したデモ（az-demo.js） -->
         <div class="azstage reveal" id="demo" data-azdemo tabindex="-1">
           <div class="demo-head">
             <p class="demo-kicker">INTERACTIVE DEMO</p>
-            <h3>勤怠管理を試す</h3>
-            <p class="demo-note">架空のデータで体験できます。<br>実際の撮影・送信・保存は行いません。</p>
-            <p class="azstage__label">操作する人を選んでください</p>
+            <h3>このスマホは、<span style="display:inline-block">本当に動きます。</span></h3>
+            <p class="demo-note">青い枠の付いたボタンから押してみてください。架空のデータなので、何を押しても大丈夫です。実際の撮影・送信・保存は行いません。</p>
+            <p class="azstage__label">社長の画面にも切り替えられます</p>
             <div class="azseg" role="group" aria-label="画面の切りかえ">
               <button type="button" data-azrole="山田" aria-pressed="true">社員の画面</button>
               <button type="button" data-azrole="森" aria-pressed="false">社長の画面</button>
@@ -125,6 +140,7 @@
           <div class="azstage__side">
             <ol class="azsteps" data-azsteps></ol>
             <p class="azstage__note">社員と社長の専用画面を再現。<br>実装には<span style="white-space:nowrap">Google Apps Script</span>を使用。</p>
+            <a class="git-source" href="https://github.com/412s03/soh-portfolio/blob/main/az-demo.js" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">&lt;/&gt;</span> GitHubでデモのコードを見る<i class="arr arr--out" aria-hidden="true"></i></a>
           </div>
         </div>
 
@@ -133,6 +149,11 @@
           <li class="reveal"><span class="points__label">表記の揺れを防ぐ</span><p>昨日の番組と車両をワンタッチで再利用。別の現場も一覧から選べます。</p></li>
           <li class="reveal"><span class="points__label">締め作業をまとめる</span><p>稼働内容から１日か半日かを判定。社長は全員の合計と個人別の明細を確認できます。</p></li>
         </ol>
+
+        <a class="csnext" href="kintai.html">
+          <span><small>この画面になるまでに、2回作り変えました。</small><b>開発事例を読む</b></span>
+          <span class="csnext__a" aria-hidden="true"><i class="arr"></i></span>
+        </a>
       </div>
     </section>
 
@@ -260,7 +281,7 @@
           <div class="bio-process">
             <h3>AIと一緒に作るとき</h3>
             <p>何を自動化し、どこで人が確認するかは自分で決めます。実装はAIと進め、勤怠管理では最初の版と並行して動かし、全員の稼働日数が一致することを確かめてから切り替えました。</p>
-            <a href="case.html#pt-h">移行と運用で工夫したことを読む →</a>
+            <a href="kintai.html#move">移行と運用で工夫したことを読む →</a>
           </div>
         </div>
       </div>

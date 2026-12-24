@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>稼働を報告（体験）</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:#F4F3EE;color:#1E1E1C;font:16px/1.7 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:440px;margin:0 auto;padding:22px 18px 40px}p,h1,h2{margin:0}
+.hd{display:flex;justify-content:space-between;align-items:flex-start}.hd p{font-size:13px;color:#66645E}h1{font-size:24px;line-height:1.35}.hd b{padding:3px 12px;border-radius:99px;background:#E1F0E7;color:#1F6B45;font-size:13px}
+.sm{margin-top:12px;padding:9px 14px;border-radius:10px;background:#E9E8E1;font-size:13px;line-height:1.6;color:#55534D}.card{margin-top:14px;padding:20px 18px;border:1px solid #E2E0D8;border-radius:18px;background:#fff}h2{font-size:19px;line-height:1.5}
+.t{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.t p{padding:9px 14px;border-radius:12px;background:#F4F3EE;font-size:13px;color:#66645E}.t b{display:block;font-size:22px;line-height:1.3;color:#1E1E1C}
+.l{font-size:14px;color:#66645E}.c{display:flex;gap:10px;margin:8px 0 14px}.c button{flex:1;min-height:56px;border:1.5px solid #D9D7CE;border-radius:99px;background:#fff;font:inherit;font-size:18px;font-weight:700;color:inherit}.c [aria-pressed=true]{border-color:#1F7A4D;background:#1F7A4D;color:#fff}
+.d{padding:11px 14px;border-radius:12px;background:#E5F2EA;color:#1F5E3E;font-size:15px}.go{width:100%;min-height:62px;margin-top:16px;border:0;border-radius:16px;background:#1F7A4D;color:#fff;font:inherit;font-size:19px;font-weight:700}.go:disabled{opacity:.55}
+.n{margin-top:18px;font-size:13px;color:#66645E}.ok{display:grid;justify-items:center;gap:6px;padding:16px 0 4px;text-align:center}.ok i{display:grid;place-items:center;width:84px;height:84px;margin-bottom:8px;border-radius:50%;background:#1F7A4D;color:#fff;font:700 44px/1 sans-serif;animation:p .45s cubic-bezier(.2,1.6,.5,1)}@keyframes p{from{transform:scale(.3);opacity:0}}.ok h2{font-size:25px}.go.s{background:#fff;color:#1F7A4D;border:1.5px solid #1F7A4D}
+[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.ok i{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="hd"><div><p>勤怠管理</p><h1>山田 さん</h1></div><b>社員</b></div>
+  <p class="sm">あなたは今、社員の山田さんです。体験用のダミー画面で、実際のシステムより簡略にしています。</p>
+  <section class="card" id="form">
+    <h2>今日の稼働を報告</h2>
+    <div class="t"><p>開始<b>07:15</b></p><p>終了<b>19:45</b></p></div>
+    <p class="l">今日した仕事</p>
+    <div class="c"><button type="button" aria-pressed="true">ロケ</button><button type="button" aria-pressed="false">積み込み</button></div>
+    <p class="d" role="status"></p>
+    <button type="button" class="go" id="go">この内容で報告する</button>
+  </section>
+  <section class="card" id="done" hidden><div class="ok" role="status"><i aria-hidden="true">✓</i><h2>送りました</h2><p>PCに出ている「社長が見ている画面」で、山田さんの日数が増えています。</p></div><button type="button" class="go s" id="again">もう一度報告する</button></section>
+  <section class="card" id="ng" hidden><h2>つながりませんでした</h2><p style="margin-top:8px">PCの画面に出ているQRコードを、もう一度読み取ってください。</p></section>
+  <p class="n">「山田さん」は架空の社員です。送るのは「ロケ」か「積み込み」の選択だけで、あなたの情報は送りません。</p>
+</main>
+<script>
+const $=(s)=>document.querySelector(s),room=location.hash.slice(1),js=[...document.querySelectorAll(".c button")];
+const api=async(b)=>{const r=await fetch("/api/room?r="+encodeURIComponent(room),{method:"POST",body:JSON.stringify(b)});const j=await r.json();if(!j.ok)throw Error("ng")};
+const show=(id)=>["form","done","ng"].forEach((x)=>($("#"+x).hidden=x!==id));
+const job=()=>js.find((b)=>b.getAttribute("aria-pressed")==="true").textContent,say=()=>{$(".d").textContent="この報告は「"+(job()==="ロケ"?"1日":"0.5日")+"」として数えます"};
+js.forEach((b)=>b.addEventListener("click",()=>{js.forEach((x)=>x.setAttribute("aria-pressed",x===b));say()}));say();
+api({do:"hello"}).catch(()=>show("ng"));
+$("#go").addEventListener("click",async()=>{$("#go").disabled=true;try{await api({do:"report",job:job()});show("done")}catch{show("ng")}$("#go").disabled=false});
+$("#again").addEventListener("click",()=>show("form"));
+</script>
+</body>
+</html>

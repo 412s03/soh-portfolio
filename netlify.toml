@@ -1,0 +1,12 @@
+# 以前の事例ページを開いた人を、新しいページへ送る
+[[redirects]]
+  from = "/case.html"
+  to = "/kintai.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/case"
+  to = "/kintai.html"
+  status = 302
+  force = true

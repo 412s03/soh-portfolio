@@ -125,6 +125,18 @@ for(const video of $$('video[data-src]')){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPreview()});
 
+/* ---------- 事例ページへのカード：見えたときに、LINEの後ろから今の画面が出てくる ---------- */
+const caseCard = $("[data-cs]");
+if (caseCard && !reduced && caseCard.getBoundingClientRect().top > innerHeight * .6) {
+  caseCard.classList.add("is-wait");
+  const caseObs = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    caseCard.classList.remove("is-wait");
+    caseObs.disconnect();
+  }, { threshold: .25 });
+  caseObs.observe($(".cs__v", caseCard));
+}
+
 /* ---------- Header ---------- */
 const header = $(".header");
 let lastY = scrollY, switchAt = null;

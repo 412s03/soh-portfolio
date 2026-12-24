@@ -26,7 +26,10 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 | ファイル | 役割 |
 | --- | --- |
-| index.html / case.html | 作品一覧、自己紹介、勤怠管理の設計と運用の事例 |
+| index.html | 作品一覧、自己紹介 |
+| kintai.html / kintai.css / kintai.js | 勤怠管理の事例ページ |
+| kintai-qr.js / kintai-r.html / netlify/functions/room.mjs | 事例ページのQRコード、スマホ側の画面、報告をPCへ渡す関数 |
+| case.html | 以前の事例ページ。netlify.tomlの転送でkintai.htmlへ送る |
 | study.js / study.css | ヒーローでデモ画面を複製し、設計図と完成画面の表示範囲をスライダーで変更 |
 | az-demo.js / az-demo.css | 社員と社長の操作、時刻、稼働報告、集計サンプル |
 | main.js / qr.js | ナビゲーション、作品へのリンク、動画再生とQRコード |
