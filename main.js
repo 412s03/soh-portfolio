@@ -7,7 +7,7 @@ const LINKS = {
   eki: "https://eki-roulette.netlify.app/",
   sukibare: "https://sukibare.lovable.app/",
   molpa: "https://molpa.netlify.app/",
-  mbti: "https://mbtimatching.lovable.app/",
+  mbti: "https://mbti-aisho-shindan.netlify.app/",
   oaiko: "https://oaiko.netlify.app/",
   az_site: "https://locabus-az.studio.site/",
   lepre: "https://lepre-nail.studio.site/",
@@ -86,7 +86,11 @@ let activeVideo;
 let pending;
 function stopPreview(){
   clearTimeout(pending);
-  if(activeVideo) activeVideo.pause();
+  if(activeVideo){
+    activeVideo.pause();
+    // 再生が始まる前に離れたら、受信も止める（後に続く画像の回線をあける）
+    if(activeVideo.src && activeVideo.readyState<3){activeVideo.removeAttribute('src');activeVideo.load()}
+  }
   activeVideo=null;
 }
 function preview(video){
@@ -96,20 +100,29 @@ function preview(video){
   activeVideo=video;
   video.play().catch(()=>{});
 }
+const waiting=new Set();
+let postersDone;
+const postersReady=new Promise(done=>{postersDone=done});
 const touchPreview=new IntersectionObserver(entries=>{
   for(const {target,isIntersecting} of entries){
-    if(!isIntersecting){if(activeVideo===target)stopPreview();continue}
-    preview(target);
+    if(!isIntersecting){waiting.delete(target);if(activeVideo===target)stopPreview();continue}
+    // 通り過ぎるだけの作品は読み込まない。画像がそろってから動かす
+    waiting.add(target);
+    setTimeout(async()=>{await postersReady;if(waiting.has(target)&&activeVideo!==target)preview(target)},450);
   }
 },{rootMargin:'-100px 0px -100px 0px'});
-// Delay the four app screenshots until the gallery approaches the viewport.
-const posters=new IntersectionObserver(entries=>{
-  for(const {target,isIntersecting} of entries){
-    if(!isIntersecting)continue;
-    target.poster=target.dataset.poster;
-    posters.unobserve(target);
-  }
-},{rootMargin:'950px 0px'});
+// 作品の画像は、一覧に近づいたら5枚まとめて先に読み込む
+const posters=new IntersectionObserver(async entries=>{
+  if(!entries.some(e=>e.isIntersecting))return;
+  posters.disconnect();
+  await Promise.all($$('video[data-poster]').map(video=>new Promise(next=>{
+    const img=new Image();
+    img.fetchPriority='high';
+    img.onload=img.onerror=()=>{video.poster=video.dataset.poster;next()};
+    img.src=video.dataset.poster;
+  })));
+  postersDone();
+},{rootMargin:'2000px 0px'});
 for(const video of $$('video[data-src]')){
   if(video.dataset.poster)posters.observe(video);
   const card=video.closest('a');
