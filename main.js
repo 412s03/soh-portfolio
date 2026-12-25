@@ -6,7 +6,7 @@
 const LINKS = {
   eki: "https://eki-roulette.netlify.app/",
   sukibare: "https://sukibare.lovable.app/",
-  molpa: "https://molkky-pocket-rally.lovable.app/",
+  molpa: "https://molpa.netlify.app/",
   mbti: "https://mbtimatching.lovable.app/",
   oaiko: "https://oaiko.netlify.app/",
   az_site: "https://locabus-az.studio.site/",
