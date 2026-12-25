@@ -5,7 +5,7 @@
    ========================================================= */
 const LINKS = {
   eki: "https://eki-roulette.netlify.app/",
-  sukibare: "https://sukibare.lovable.app/",
+  sukibare: "https://sukibare.netlify.app/",
   molpa: "https://molpa.netlify.app/",
   mbti: "https://mbti-aisho-shindan.netlify.app/",
   oaiko: "https://oaiko.netlify.app/",

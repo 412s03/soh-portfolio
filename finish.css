@@ -97,7 +97,7 @@
 .project .appc__text{padding:26px 26px 16px}
 .project .appc__device{height:auto;align-items:center;padding:12px 0 30px}
 .project .appc__screen{width:clamp(205px,17vw,268px);position:relative;top:auto;aspect-ratio:auto;padding:6px;border-radius:28px;margin:0;box-shadow:0 12px 30px #0003,inset 0 0 0 1px #ffffff40}
-.project .appc__screen video{width:100%;height:auto;aspect-ratio:390/844;object-fit:contain;border-radius:22px}
+.project .appc__screen video{background:var(--tone,#000);width:100%;height:auto;aspect-ratio:390/844;object-fit:contain;border-radius:22px}
 .project .appc:hover .appc__screen{transform:none}
 @media(min-width:1120px){
 .project .appc{grid-template-columns:minmax(0,1fr) 46%;grid-template-rows:auto;align-items:center}
